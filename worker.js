@@ -137,7 +137,7 @@ function buildEmail({ restaurant, restaurantColor, customerName, orderId, items,
     <div style="background:#FDF8F0;border-radius:10px;border-left:4px solid ${restaurantColor};padding:20px 20px 20px 20px;">
       <p style="font-size:14px;font-weight:700;color:#1A1A1A;margin:0 0 8px;">${t.dTitle}</p>
       <p style="font-size:13px;color:#666;margin:0 0 12px;line-height:1.6;">${t.dBody}</p>
-      <p style="font-size:13px;color:#666;margin:0;line-height:1.6;">${t.dCta} <a href="mailto:jasonm@mbsandcompany.com" style="color:${restaurantColor};font-weight:600;">jasonm@mbsandcompany.com</a> &nbsp;·&nbsp; <a href="tel:6092874301" style="color:${restaurantColor};font-weight:600;">(609) 287-4301</a></p>
+      <p style="font-size:13px;color:#666;margin:0;line-height:1.6;">${t.dCta} <a href="mailto:jasonm@mbsandcompany.com" style="color:${restaurantColor};font-weight:600;">jasonm@mbsandcompany.com</a> &nbsp;·&nbsp; <a href="tel:+16099084407" style="color:${restaurantColor};font-weight:600;">(609) 908-4407</a></p>
     </div>
   </div>
   <div style="background:#111;padding:20px 36px;text-align:center;">
