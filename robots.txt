@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /SETUP.html
+
+Sitemap: https://mbsrestaurants.com/sitemap.xml
