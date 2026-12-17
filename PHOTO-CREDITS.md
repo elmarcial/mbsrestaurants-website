@@ -7,10 +7,10 @@ The sample restaurants (Casa Maria, Bella Napoli, Golden Dragon) are fictional. 
 
 | File | What it shows | Source | License |
 | --- | --- | --- | --- |
-| `assets/img/home-room-1440.webp`<br>`assets/img/home-room-800.webp`<br>`assets/img/home-room-1440.avif`<br>`assets/img/home-room-800.avif` | Warm independent dining room at night, set tables and amber light | https://www.pexels.com/photo/1581384/ | Pexels License |
-| `assets/img/home-table-1600.webp`<br>`assets/img/home-table-900.webp`<br>`assets/img/home-table-1600.avif`<br>`assets/img/home-table-900.avif` | Guests around a restaurant table with plated dishes and wine glasses | https://images.unsplash.com/photo-1414235077428-338989a2e8c0 | Unsplash License |
-| `assets/img/home-kitchen-1200.webp`<br>`assets/img/home-kitchen-720.webp`<br>`assets/img/home-kitchen-1200.avif`<br>`assets/img/home-kitchen-720.avif` | Two chefs plating food on the line in a working kitchen | https://www.pexels.com/photo/2696064/ | Pexels License |
-| `assets/img/home-guests-1400.webp`<br>`assets/img/home-guests-840.webp`<br>`assets/img/home-guests-1400.avif`<br>`assets/img/home-guests-840.avif` | Friends sharing a meal at a restaurant table | https://images.unsplash.com/photo-1592861956120-e524fc739696 | Unsplash License |
+| `assets/img/home-room-1440.webp`<br>`assets/img/home-room-800.webp`<br>`assets/img/home-room-1440.avif`<br>`assets/img/home-room-800.avif` | A cook chopping peppers in a small kitchen, hands full | https://www.pexels.com/photo/4252137/ | Pexels License |
+| `assets/img/home-table-1600.webp`<br>`assets/img/home-table-900.webp`<br>`assets/img/home-table-1600.avif`<br>`assets/img/home-table-900.avif` | Meat on a spit over a flaming grill in a working kitchen | https://www.pexels.com/photo/5779786/ | Pexels License |
+| `assets/img/home-kitchen-1200.webp`<br>`assets/img/home-kitchen-720.webp`<br>`assets/img/home-kitchen-1200.avif`<br>`assets/img/home-kitchen-720.avif` | Takeout containers and a cup being packed into a delivery bag | https://www.pexels.com/photo/4393665/ | Pexels License |
+| `assets/img/home-guests-1400.webp`<br>`assets/img/home-guests-840.webp`<br>`assets/img/home-guests-1400.avif`<br>`assets/img/home-guests-840.avif` | A red insulated takeout bag handed across a counter | https://www.pexels.com/photo/4393668/ | Pexels License |
 | `assets/img/mx-hero-1600.webp`<br>`assets/img/mx-hero-900.webp`<br>`assets/img/mx-hero-1600.avif`<br>`assets/img/mx-hero-900.avif` | A platter of tacos with rice, beans, and lime | https://www.pexels.com/photo/2087748/ | Pexels License |
 | `assets/img/mx-appetizers-1200.webp`<br>`assets/img/mx-appetizers-720.webp`<br>`assets/img/mx-appetizers-1200.avif`<br>`assets/img/mx-appetizers-720.avif` | Bowls of roasted vegetables, beans, salsa, and lime | https://www.pexels.com/photo/1640772/ | Pexels License |
 | `assets/img/mx-tacos-1200.webp`<br>`assets/img/mx-tacos-720.webp`<br>`assets/img/mx-tacos-1200.avif`<br>`assets/img/mx-tacos-720.avif` | Three street tacos topped with onion and cilantro | https://images.unsplash.com/photo-1599974579688-8dbdd335c77f | Unsplash License |
@@ -33,7 +33,7 @@ The sample restaurants (Casa Maria, Bella Napoli, Golden Dragon) are fictional. 
 | `assets/img/cn-rice-1200.webp`<br>`assets/img/cn-rice-720.webp`<br>`assets/img/cn-rice-1200.avif`<br>`assets/img/cn-rice-720.avif` | A plate of fried rice with vegetables | https://images.unsplash.com/photo-1603133872878-684f208fb84b | Unsplash License |
 | `assets/img/cn-tea-1200.webp`<br>`assets/img/cn-tea-720.webp`<br>`assets/img/cn-tea-1200.avif`<br>`assets/img/cn-tea-720.avif` | A ceramic teapot and a cup of tea | https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9 | Unsplash License |
 
-Also generated from `home-room`: `assets/img/og.jpg` (Open Graph image, 1200×630).
+`assets/img/og.jpg` is a 1200×630 Open Graph image made from the grill photograph (Pexels 5779786).
 
 - Pexels License: https://www.pexels.com/license/
 - Unsplash License: https://unsplash.com/license/
