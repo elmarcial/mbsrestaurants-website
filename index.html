@@ -162,7 +162,20 @@
       font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.03em; text-decoration: none; line-height: 1.1;
     }
     .contact .email { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 1.15rem; }
-    .contact .quiet { color: var(--muted); margin-top: 22px; max-width: 48ch; }
+    .contact .quiet { color: var(--muted); margin-top: 22px; max-width: 62ch; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .lead-form { display: grid; gap: 12px; }
+    .lead-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .lead-form input, .lead-form textarea { border: 1px solid var(--line); border-radius: 4px; padding: 12px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; min-height: 48px; width: 100%; }
+    .lead-form textarea { min-height: 120px; resize: vertical; }
+    .lead-form input:focus, .lead-form textarea:focus { outline: 2px solid var(--tomato); border-color: transparent; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .form-status { margin: 0; min-height: 1.4em; }
+    .form-status.ok { color: #1D4E35; }
+    .form-status.err { color: var(--tomato); }
+    .form-status a { color: inherit; }
+    .example { margin-top: 22px; max-width: 68ch; color: var(--muted); }
     footer { background: var(--dark); color: rgba(243, 235, 223, 0.72); padding: 42px 0 32px; }
     .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
     .foot strong { color: var(--dark-text); font-weight: 600; }
@@ -174,7 +187,7 @@
       .burger { display: flex; }
       .mobile-nav:not([hidden]) { display: flex; }
       .mobile-nav .nav-cta { display: inline-flex; width: 100%; margin-top: 8px; color: #fff; }
-      .hero-grid, .split, .promise-grid, .pain-grid, .sample-grid, .steps, .price-grid { grid-template-columns: 1fr; }
+      .hero-grid, .split, .promise-grid, .pain-grid, .sample-grid, .steps, .price-grid, .contact-grid, .form-row-2 { grid-template-columns: 1fr; }
       .hero-grid { min-height: 0; gap: 28px; }
       .hero-figure img, .kitchen img { aspect-ratio: 16 / 10; max-height: 420px; }
       section { padding: 64px 0; }
@@ -231,7 +244,7 @@
         <div class="hero-copy">
           <p class="label" data-i18n="hero_eyebrow">For takeout kitchens · South Jersey</p>
           <h1 data-i18n="hero_h1">The phone is ringing. The line is on hold.</h1>
-          <p class="hero-sub" data-i18n="hero_sub">You are at the plancha, the oven, or the wok. Someone answers “please hold” while other lines blink. Some people wait. Some hang up. We build the site where they see today’s menu, order, and pay, then pick up or get delivery. You stay on the food.</p>
+          <p class="hero-sub" data-i18n="hero_sub">You are at the plancha, the oven, or the wok. Someone answers “please hold” while other lines blink. Some people wait. Some hang up. On the Growth plan they see today’s menu, order, and pay on your site, then pick up or get delivery. You stay on the food.</p>
           <div class="hero-actions">
             <a class="btn" href="#contact" data-i18n="hero_cta">Start a conversation</a>
             <a class="hero-call" href="tel:+16099084407"><span data-i18n="hero_or">or call</span> (609) 908-4407</a>
@@ -279,7 +292,7 @@
         <h2 id="how-title" data-i18n="how_h2">They find you. They order. The kitchen gets a clear ticket.</h2>
         <div class="steps">
           <article class="step"><p class="num">01</p><h3 data-i18n="h1t">Google</h3><p data-i18n="h1p">They search for food near them. Your Business Profile opens a real site, not a picture of a paper menu.</p></article>
-          <article class="step"><p class="num">02</p><h3 data-i18n="h2t">The phone</h3><p data-i18n="h2p">They read today’s menu, choose pickup or delivery, and pay before they head over. On the demos below, the card is pretend so you can try the path.</p></article>
+          <article class="step"><p class="num">02</p><h3 data-i18n="h2t">The order</h3><p data-i18n="h2p">On Growth, they read today’s menu, choose pickup or delivery, and pay on your site. The card in the demos is pretend. Starter is the menu, the QR, and a tap to call.</p></article>
           <article class="step"><p class="num">03</p><h3 data-i18n="h3t">The ticket</h3><p data-i18n="h3p">The order arrives written the same way every time. Nobody is scribbling it down between pans.</p></article>
         </div>
       </div>
@@ -289,7 +302,7 @@
       <div class="wrap split">
         <div>
           <p class="label" data-i18n="svc_label">What's included</p>
-          <h2 id="included-title" data-i18n="svc_h2">A site that takes the order while you cook.</h2>
+          <h2 id="included-title" data-i18n="svc_h2">Starter is the menu. Growth takes the order.</h2>
           <figure class="kitchen">
             <picture>
               <source type="image/avif" srcset="/assets/img/home-kitchen-720.avif 720w, /assets/img/home-kitchen-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 38vw" />
@@ -301,7 +314,7 @@
         <div>
           <div class="offer-grid">
             <article class="offer"><h3 data-i18n="o1t">An online menu</h3><p data-i18n="o1p">Prices and items you can change when something runs out. Not a PDF, and not a photo of last year’s paper menu.</p></article>
-            <article class="offer"><h3 data-i18n="o2t">Order and pay on the site</h3><p data-i18n="o2p">A cart and a checkout, the way the demos work. The demos do not charge a card. A live shop takes payment before the food is made.</p></article>
+            <article class="offer"><h3 data-i18n="o2t">Order and pay, on Growth</h3><p data-i18n="o2p">Your menu on your site, paid to your own Stripe account. No commission to MBS. The demos use a pretend card and do not charge anyone.</p></article>
             <article class="offer"><h3 data-i18n="o3t">Pickup or delivery</h3><p data-i18n="o3p">The customer chooses on the order. You are not guessing from a rushed phone call.</p></article>
             <article class="offer"><h3 data-i18n="o4t">Google, with a real menu</h3><p data-i18n="o4p">The Business Profile links to the site, and the menu there is the current one. We do not promise where you will rank.</p></article>
             <article class="offer"><h3 data-i18n="o5t">Made for a phone</h3><p data-i18n="o5p">That is where they found you, and where they will order. English and Spanish, the way these demos already switch.</p></article>
@@ -365,12 +378,12 @@
       <div class="wrap">
         <p class="label" data-i18n="price_label">Pricing</p>
         <h2 id="pricing-title" data-i18n="price_h2">The same plans as MBS &amp; Company.</h2>
-        <p class="pain-intro" data-i18n="price_intro">A custom website is included in every plan. The numbers below are the ones published on mbsandcompany.com. Payment plans run through Stripe. You own the website once it is paid off.</p>
+        <p class="pain-intro" data-i18n="price_intro">Starter is the simple site. Growth is the ordering site for a takeout kitchen: customers pay you directly, and MBS takes no commission. You own the website once it is paid off.</p>
         <div class="price-grid">
           <article class="price-card" id="starter">
             <p class="price-kicker" data-i18n="st_tag">Launch package</p>
             <h3>Starter</h3>
-            <p class="price-for" data-i18n="st_for">Get online, look like the shop, and show up on Google.</p>
+            <p class="price-for" data-i18n="st_for">A phone-friendly menu, a way to call, and a Google profile that links to a real site.</p>
             <p class="price-amt">$1,197</p>
             <p class="price-sub" data-i18n="st_full">Paid in full.</p>
             <p class="price-sub" data-i18n="st_plan">Or $400 down, then 3 monthly payments of $299 ($1,297 total).</p>
@@ -378,30 +391,30 @@
             <p class="price-group" data-i18n="includes">Includes</p>
             <ul>
               <li data-i18n="st_1">Custom website, up to 5 pages</li>
-              <li data-i18n="st_2">Logo and brand colors</li>
-              <li data-i18n="st_3">Business card design</li>
-              <li data-i18n="st_4">Menu design and a QR menu</li>
+              <li data-i18n="st_2">Phone-friendly menu and a QR menu</li>
+              <li data-i18n="st_3">Click to call</li>
+              <li data-i18n="st_4">Logo, brand colors, and business cards</li>
               <li data-i18n="st_5">Google Business Profile setup</li>
             </ul>
             <p class="price-note" data-i18n="st_host">Optional after launch: hosting and care, $49 a month.</p>
             <a class="btn" href="#contact" data-i18n="price_cta">Start a conversation</a>
           </article>
           <article class="price-card featured" id="growth">
-            <p class="price-kicker" data-i18n="gr_tag">Most popular</p>
+            <p class="price-kicker" data-i18n="gr_tag">For takeout kitchens</p>
             <h3>Growth</h3>
-            <p class="price-for" data-i18n="gr_for">The website, plus the marketing that keeps the profile and the ads looked after.</p>
+            <p class="price-for" data-i18n="gr_for">Your own ordering on your own site. No commission to MBS.</p>
             <p class="price-amt">$600</p>
             <p class="price-sub" data-i18n="gr_down">Down, then $297 a month. 12-month minimum.</p>
             <p class="price-sub" data-i18n="gr_after">After 12 months: month to month. Cancel with 30 days’ notice.</p>
-            <p class="price-save" data-i18n="gr_year">First year about $4,160, versus about $5,600 bought separately. Hosting and care included.</p>
-            <p class="price-group" data-i18n="gr_plus">Everything in Starter, plus</p>
+            <p class="price-save" data-i18n="gr_year">Hosting and care are included.</p>
+            <p class="price-group" data-i18n="gr_plus">What you get</p>
             <ul>
-              <li data-i18n="gr_1">A website with the menu and links to the ordering apps you already use</li>
-              <li data-i18n="gr_2">Facebook business page</li>
-              <li data-i18n="gr_3">Google Ads setup and Facebook Ads setup</li>
-              <li data-i18n="gr_4">Professional email</li>
-              <li data-i18n="gr_5">Each month: site updates, Google profile posts and review requests, ad monitoring, and a short report. Ad spend is paid by you.</li>
-              <li data-i18n="gr_6">Stay past 12 months: a free yearly website refresh</li>
+              <li data-i18n="gr_1">Online ordering and payment on your site. Payouts go to your own Stripe account.</li>
+              <li data-i18n="gr_2">No commission to MBS. Card processing is the usual about 2.9% + $0.30 per order.</li>
+              <li data-i18n="gr_3">Pickup, your own driver, or DoorDash Drive’s flat fee per delivery.</li>
+              <li data-i18n="gr_4">Apps can stay up so new people find you. Regulars are pointed to order direct.</li>
+              <li data-i18n="gr_5">Each new order alerts you by email or text. Support is the next business day.</li>
+              <li data-i18n="gr_6">Everything in Starter.</li>
             </ul>
             <a class="btn" href="#contact" data-i18n="price_cta">Start a conversation</a>
           </article>
@@ -413,16 +426,17 @@
             <p class="price-sub" data-i18n="pa_down">At sign-up, then $997 a month.</p>
             <p class="price-group" data-i18n="includes">Includes</p>
             <ul>
-              <li data-i18n="pa_1">Everything in Growth</li>
-              <li data-i18n="pa_2">Full ad management</li>
+              <li data-i18n="pa_1">Everything in Growth, including ordering on your site</li>
+              <li data-i18n="pa_2">Full ad management. Ad spend is paid by you.</li>
               <li data-i18n="pa_3">Pricing and food-cost review</li>
               <li data-i18n="pa_4">Hiring help and bookkeeper setup</li>
-              <li data-i18n="pa_5">Priority same-day text support, and Scribelo app access</li>
-              <li data-i18n="pa_6">If there are no more calls or leads in 60 days, the work continues at no charge until there are</li>
+              <li data-i18n="pa_5">Scribelo app access</li>
+              <li data-i18n="pa_6">Support is the next business day, same as Growth.</li>
             </ul>
             <a class="btn" href="#contact" data-i18n="price_cta">Start a conversation</a>
           </article>
         </div>
+        <p class="example" data-i18n="example">Example, not a promise and not a client result: on a $15 burrito, an app commission can take around $5. With direct ordering, card processing is about $0.74, so about $14.26 stays with the shop. Delivery, if you use DoorDash Drive, is their flat fee on top of that, or you send your own driver.</p>
         <p class="founding" data-i18n="founding">First 3 clients: $200 off the down payment, in exchange for a testimonial and a case study.</p>
       </div>
     </section>
@@ -449,13 +463,33 @@
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <p class="label" data-i18n="cta_label">Contact</p>
-        <h2 id="contact-title" data-i18n="cta_h">Tell us the name of the shop.</h2>
-        <p class="pain-intro" data-i18n="cta_sub">A short call is enough. You will leave knowing which plan fits, and what the site would involve.</p>
-        <a class="phone" href="tel:+16099084407">(609) 908-4407</a><br />
-        <a class="email" href="mailto:jasonm@mbsandcompany.com">jasonm@mbsandcompany.com</a>
-        <p class="quiet" data-i18n="cta_note">MBS Restaurants is part of MBS &amp; Company LLC. Jason Marcial, New Jersey. South Jersey and surrounding areas.</p>
+      <div class="wrap contact-grid">
+        <div>
+          <p class="label" data-i18n="cta_label">Contact</p>
+          <h2 id="contact-title" data-i18n="cta_h">Tell us the name of the shop.</h2>
+          <p class="pain-intro" data-i18n="cta_sub">Send a note, or call. You will leave knowing which plan fits.</p>
+          <a class="phone" href="tel:+16099084407">(609) 908-4407</a><br />
+          <a class="email" href="mailto:jasonm@mbsandcompany.com">jasonm@mbsandcompany.com</a>
+          <p class="quiet" data-i18n="cta_note">MBS Restaurants is part of MBS &amp; Company LLC. Jason Marcial, New Jersey. South Jersey and surrounding areas.</p>
+        </div>
+        <form class="lead-form" id="lead-form" novalidate>
+          <label><span data-i18n="f_name">Your name</span><input name="name" type="text" autocomplete="name" required maxlength="80" /></label>
+          <label><span data-i18n="f_rest">Restaurant name</span><input name="restaurantName" type="text" autocomplete="organization" required maxlength="120" /></label>
+          <div class="form-row-2">
+            <label><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required maxlength="30" /></label>
+            <label><span data-i18n="f_email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
+          </div>
+          <div class="form-row-2">
+            <label><span data-i18n="f_city">City</span><input name="city" type="text" autocomplete="address-level2" required maxlength="80" /></label>
+            <label><span data-i18n="f_food">Type of food</span><input name="foodType" type="text" required maxlength="80" /></label>
+          </div>
+          <label><span data-i18n="f_msg">Message</span><textarea name="message" required maxlength="2000"></textarea></label>
+          <div class="hp" aria-hidden="true">
+            <label>Website<input name="company_website" type="text" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <button class="btn" id="lead-submit" type="submit" data-i18n="f_send">Send</button>
+          <p class="form-status" id="lead-status" role="status"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -488,7 +522,7 @@
         nav_how: "How it works", nav_included: "What's included", nav_samples: "Demos", nav_pricing: "Pricing", nav_contact: "Contact", nav_cta: "Start a conversation", nav_menu: "Menu",
         hero_eyebrow: "For takeout kitchens · South Jersey",
         hero_h1: "The phone is ringing. The line is on hold.",
-        hero_sub: "You are at the plancha, the oven, or the wok. Someone answers “please hold” while other lines blink. Some people wait. Some hang up. We build the site where they see today’s menu, order, and pay, then pick up or get delivery. You stay on the food.",
+        hero_sub: "You are at the plancha, the oven, or the wok. Someone answers “please hold” while other lines blink. Some people wait. Some hang up. On the Growth plan they see today’s menu, order, and pay on your site, then pick up or get delivery. You stay on the food.",
         hero_cta: "Start a conversation", hero_or: "or call",
         hero_note: "Licensed stock photograph, not one of our shops.",
         pain_label: "What it costs you",
@@ -502,12 +536,12 @@
         how_label: "How it works",
         how_h2: "They find you. They order. The kitchen gets a clear ticket.",
         h1t: "Google", h1p: "They search for food near them. Your Business Profile opens a real site, not a picture of a paper menu.",
-        h2t: "The phone", h2p: "They read today’s menu, choose pickup or delivery, and pay before they head over. On the demos below, the card is pretend so you can try the path.",
+        h2t: "The order", h2p: "On Growth, they read today’s menu, choose pickup or delivery, and pay on your site. The card in the demos is pretend. Starter is the menu, the QR, and a tap to call.",
         h3t: "The ticket", h3p: "The order arrives written the same way every time. Nobody is scribbling it down between pans.",
         svc_label: "What's included",
-        svc_h2: "A site that takes the order while you cook.",
+        svc_h2: "Starter is the menu. Growth takes the order.",
         o1t: "An online menu", o1p: "Prices and items you can change when something runs out. Not a PDF, and not a photo of last year’s paper menu.",
-        o2t: "Order and pay on the site", o2p: "A cart and a checkout, the way the demos work. The demos do not charge a card. A live shop takes payment before the food is made.",
+        o2t: "Order and pay, on Growth", o2p: "Your menu on your site, paid to your own Stripe account. No commission to MBS. The demos use a pretend card and do not charge anyone.",
         o3t: "Pickup or delivery", o3p: "The customer chooses on the order. You are not guessing from a rushed phone call.",
         o4t: "Google, with a real menu", o4p: "The Business Profile links to the site, and the menu there is the current one. We do not promise where you will rank.",
         o5t: "Made for a phone", o5p: "That is where they found you, and where they will order. English and Spanish, the way these demos already switch.",
@@ -521,41 +555,46 @@
         card_cta: "Open the demo",
         price_label: "Pricing",
         price_h2: "The same plans as MBS & Company.",
-        price_intro: "A custom website is included in every plan. The numbers below are the ones published on mbsandcompany.com. Payment plans run through Stripe. You own the website once it is paid off.",
-        st_tag: "Launch package", st_for: "Get online, look like the shop, and show up on Google.",
+        price_intro: "Starter is the simple site. Growth is the ordering site for a takeout kitchen: customers pay you directly, and MBS takes no commission. You own the website once it is paid off.",
+        st_tag: "Launch package", st_for: "A phone-friendly menu, a way to call, and a Google profile that links to a real site.",
         st_full: "Paid in full.",
         st_plan: "Or $400 down, then 3 monthly payments of $299 ($1,297 total).",
         st_save: "Pay in full and save $100.",
         includes: "Includes",
         st_1: "Custom website, up to 5 pages",
-        st_2: "Logo and brand colors",
-        st_3: "Business card design",
-        st_4: "Menu design and a QR menu",
+        st_2: "Phone-friendly menu and a QR menu",
+        st_3: "Click to call",
+        st_4: "Logo, brand colors, and business cards",
         st_5: "Google Business Profile setup",
         st_host: "Optional after launch: hosting and care, $49 a month.",
-        gr_tag: "Most popular",
-        gr_for: "The website, plus the marketing that keeps the profile and the ads looked after.",
+        gr_tag: "For takeout kitchens",
+        gr_for: "Your own ordering on your own site. No commission to MBS.",
         gr_down: "Down, then $297 a month. 12-month minimum.",
         gr_after: "After 12 months: month to month. Cancel with 30 days’ notice.",
-        gr_year: "First year about $4,160, versus about $5,600 bought separately. Hosting and care included.",
-        gr_plus: "Everything in Starter, plus",
-        gr_1: "A website with the menu and links to the ordering apps you already use",
-        gr_2: "Facebook business page",
-        gr_3: "Google Ads setup and Facebook Ads setup",
-        gr_4: "Professional email",
-        gr_5: "Each month: site updates, Google profile posts and review requests, ad monitoring, and a short report. Ad spend is paid by you.",
-        gr_6: "Stay past 12 months: a free yearly website refresh",
+        gr_year: "Hosting and care are included.",
+        gr_plus: "What you get",
+        gr_1: "Online ordering and payment on your site. Payouts go to your own Stripe account.",
+        gr_2: "No commission to MBS. Card processing is the usual about 2.9% + $0.30 per order.",
+        gr_3: "Pickup, your own driver, or DoorDash Drive’s flat fee per delivery.",
+        gr_4: "Apps can stay up so new people find you. Regulars are pointed to order direct.",
+        gr_5: "Each new order alerts you by email or text. Support is the next business day.",
+        gr_6: "Everything in Starter.",
         pa_tag: "Only 3 spots",
         pa_for: "Growth, plus a closer hand on the business.",
         pa_down: "At sign-up, then $997 a month.",
-        pa_1: "Everything in Growth",
-        pa_2: "Full ad management",
+        pa_1: "Everything in Growth, including ordering on your site",
+        pa_2: "Full ad management. Ad spend is paid by you.",
         pa_3: "Pricing and food-cost review",
         pa_4: "Hiring help and bookkeeper setup",
-        pa_5: "Priority same-day text support, and Scribelo app access",
-        pa_6: "If there are no more calls or leads in 60 days, the work continues at no charge until there are",
+        pa_5: "Scribelo app access",
+        pa_6: "Support is the next business day, same as Growth.",
         price_cta: "Start a conversation",
+        example: "Example, not a promise and not a client result: on a $15 burrito, an app commission can take around $5. With direct ordering, card processing is about $0.74, so about $14.26 stays with the shop. Delivery, if you use DoorDash Drive, is their flat fee on top of that, or you send your own driver.",
         founding: "First 3 clients: $200 off the down payment, in exchange for a testimonial and a case study.",
+        f_name: "Your name", f_rest: "Restaurant name", f_phone: "Phone", f_email: "Email", f_city: "City", f_food: "Type of food", f_msg: "Message", f_send: "Send",
+        form_sending: "Sending…",
+        form_ok: "Got it. We’ll be in touch the next business day.",
+        form_err: "That didn’t go through. Call",
         start_label: "Get started",
         start_h: "Three steps. You keep cooking.",
         s1t: "Tell us the name of the shop.", s1p: "Call or email. No presentation, and no pressure.",
@@ -563,7 +602,7 @@
         s3t: "We build it. You cook.", s3p: "You see the site before it goes live. If it does not feel like the shop, we change it first.",
         cta_label: "Contact",
         cta_h: "Tell us the name of the shop.",
-        cta_sub: "A short call is enough. You will leave knowing which plan fits, and what the site would involve.",
+        cta_sub: "Send a note, or call. You will leave knowing which plan fits.",
         cta_note: "MBS Restaurants is part of MBS & Company LLC. Jason Marcial, New Jersey. South Jersey and surrounding areas.",
         foot_about: "Websites for takeout kitchens. A service of MBS & Company LLC.",
         foot_copy: "© 2026 MBS & Company LLC"
@@ -572,7 +611,7 @@
         nav_how: "Cómo funciona", nav_included: "Qué incluye", nav_samples: "Demos", nav_pricing: "Precios", nav_contact: "Contacto", nav_cta: "Empecemos a hablar", nav_menu: "Menú",
         hero_eyebrow: "Para cocinas de comida para llevar · Sur de Nueva Jersey",
         hero_h1: "El teléfono no para. Y hay gente en espera.",
-        hero_sub: "Estás en la plancha, en el horno o en el wok. Alguien contesta «un momento» mientras parpadean otras líneas. Unos esperan. Otros cuelgan. Hacemos el sitio donde ven el menú de hoy, piden y pagan, y luego pasan a recoger o piden entrega. Tú sigues en la comida.",
+        hero_sub: "Estás en la plancha, en el horno o en el wok. Alguien contesta «un momento» mientras parpadean otras líneas. Unos esperan. Otros cuelgan. En el plan Growth ven el menú de hoy, piden y pagan en tu sitio, y luego pasan a recoger o piden entrega. Tú sigues en la comida.",
         hero_cta: "Empecemos a hablar", hero_or: "o llama al",
         hero_note: "Fotografía de stock con licencia, no es uno de nuestros locales.",
         pain_label: "Lo que te cuesta",
@@ -586,12 +625,12 @@
         how_label: "Cómo funciona",
         how_h2: "Te encuentran. Piden. A la cocina le llega un ticket claro.",
         h1t: "Google", h1p: "Buscan comida cerca. Tu perfil de Google abre un sitio de verdad, no una foto del menú de papel.",
-        h2t: "El teléfono", h2p: "Leen el menú de hoy, eligen recoger o entrega, y pagan antes de salir. En los demos de esta página la tarjeta es de mentira, para que puedas probar el camino.",
+        h2t: "El pedido", h2p: "En Growth leen el menú de hoy, eligen recoger o entrega, y pagan en tu sitio. En los demos la tarjeta es de mentira. Starter es el menú, el código QR y un toque para llamar.",
         h3t: "El ticket", h3p: "El pedido llega escrito igual cada vez. Nadie lo está apuntando entre las ollas.",
         svc_label: "Qué incluye",
-        svc_h2: "Un sitio que toma el pedido mientras tú cocinas.",
+        svc_h2: "Starter es el menú. Growth toma el pedido.",
         o1t: "Un menú en línea", o1p: "Precios y platillos que puedes cambiar cuando se acaba algo. No un PDF, y no una foto del menú de papel del año pasado.",
-        o2t: "Pedir y pagar en el sitio", o2p: "Carrito y pago, como en los demos. Los demos no cobran la tarjeta. En un local de verdad, el cliente paga antes de que se prepare la comida.",
+        o2t: "Pedir y pagar, en Growth", o2p: "Tu menú en tu sitio, cobrado en tu propia cuenta de Stripe. Sin comisión para MBS. Los demos usan una tarjeta de mentira y no cobran a nadie.",
         o3t: "Recoger o entrega", o3p: "El cliente lo elige en el pedido. Tú no estás adivinando en una llamada apurada.",
         o4t: "Google, con el menú de verdad", o4p: "El perfil enlaza al sitio, y el menú que aparece es el de ahora. No prometemos en qué lugar vas a salir en la búsqueda.",
         o5t: "Hecho para el teléfono", o5p: "Ahí te encontraron, y ahí van a pedir. Inglés y español, como ya cambian estos demos.",
@@ -605,41 +644,46 @@
         card_cta: "Abrir el demo",
         price_label: "Precios",
         price_h2: "Los mismos planes de MBS & Company.",
-        price_intro: "Un sitio a la medida va en cada plan. Los números de abajo son los que están publicados en mbsandcompany.com. Los planes de pago pasan por Stripe. El sitio es tuyo cuando queda pagado.",
-        st_tag: "Paquete de arranque", st_for: "Salir en línea, verte como el local, y aparecer en Google.",
+        price_intro: "Starter es el sitio sencillo. Growth es el sitio de pedidos para una cocina de comida para llevar: el cliente te paga directo y MBS no cobra comisión. El sitio es tuyo cuando queda pagado.",
+        st_tag: "Paquete de arranque", st_for: "Un menú que se lee en el teléfono, una forma de llamar, y un perfil de Google que abre un sitio de verdad.",
         st_full: "Pagado de contado.",
         st_plan: "O $400 de enganche y luego 3 pagos mensuales de $299 ($1,297 en total).",
         st_save: "Paga de contado y ahorra $100.",
         includes: "Incluye",
         st_1: "Sitio a la medida, hasta 5 páginas",
-        st_2: "Logotipo y colores de la marca",
-        st_3: "Diseño de tarjeta de presentación",
-        st_4: "Diseño de menú y un menú con código QR",
+        st_2: "Menú para el teléfono y un menú con código QR",
+        st_3: "Clic para llamar",
+        st_4: "Logotipo, colores de la marca y tarjetas de presentación",
         st_5: "Configuración del perfil de Google Business",
         st_host: "Opcional después del lanzamiento: alojamiento y mantenimiento, $49 al mes.",
-        gr_tag: "El más pedido",
-        gr_for: "El sitio, más el marketing que mantiene el perfil y los anuncios atendidos.",
+        gr_tag: "Para cocinas de comida para llevar",
+        gr_for: "Tus propios pedidos en tu propio sitio. Sin comisión para MBS.",
         gr_down: "De enganche, y luego $297 al mes. Mínimo de 12 meses.",
         gr_after: "Después de 12 meses: mes a mes. Se cancela con 30 días de aviso.",
-        gr_year: "El primer año sale en unos $4,160, contra unos $5,600 si se compra por separado. Alojamiento y mantenimiento incluidos.",
-        gr_plus: "Todo lo de Starter, y además",
-        gr_1: "Un sitio con el menú y enlaces a las apps de pedido que ya usas",
-        gr_2: "Página de negocio en Facebook",
-        gr_3: "Configuración de Google Ads y de Facebook Ads",
-        gr_4: "Correo profesional",
-        gr_5: "Cada mes: cambios al sitio, publicaciones en el perfil de Google y pedidos de reseñas, seguimiento de anuncios, y un reporte corto. El gasto en anuncios lo pagas tú.",
-        gr_6: "Si sigues después de 12 meses: una actualización anual del sitio, sin costo",
+        gr_year: "Alojamiento y mantenimiento van incluidos.",
+        gr_plus: "Qué incluye",
+        gr_1: "Pedidos y pago en tu sitio. El dinero llega a tu propia cuenta de Stripe.",
+        gr_2: "Sin comisión para MBS. El cobro de la tarjeta es el usual, cerca de 2.9% + $0.30 por pedido.",
+        gr_3: "Recoger en el local, tu propio repartidor, o la tarifa fija de DoorDash Drive por entrega.",
+        gr_4: "Las apps pueden seguir para que te descubran. A los clientes de siempre se les manda a pedir directo.",
+        gr_5: "Cada pedido nuevo te avisa por correo o mensaje. El apoyo es al siguiente día hábil.",
+        gr_6: "Todo lo de Starter.",
         pa_tag: "Solo 3 lugares",
         pa_for: "Growth, y una mano más cerca del negocio.",
         pa_down: "Al firmar, y luego $997 al mes.",
-        pa_1: "Todo lo de Growth",
-        pa_2: "Manejo completo de anuncios",
+        pa_1: "Todo lo de Growth, incluido pedir en tu sitio",
+        pa_2: "Manejo completo de anuncios. El gasto en anuncios lo pagas tú.",
         pa_3: "Revisión de precios y costo de la comida",
         pa_4: "Ayuda para contratar y para dejar listo al contador",
-        pa_5: "Mensajes con prioridad el mismo día, y acceso a la app Scribelo",
-        pa_6: "Si en 60 días no hay más llamadas o clientes nuevos, el trabajo sigue sin cobro hasta que los haya",
+        pa_5: "Acceso a la app Scribelo",
+        pa_6: "El apoyo es al siguiente día hábil, igual que en Growth.",
         price_cta: "Empecemos a hablar",
+        example: "Ejemplo, no una promesa y no un resultado de un cliente: en un burrito de $15, la comisión de una app puede llevarse unos $5. Pidiendo directo, el cobro de la tarjeta es cerca de $0.74, así que al local le quedan unos $14.26. Si usas DoorDash Drive, su tarifa fija por entrega va aparte, o mandas a tu propio repartidor.",
         founding: "Los primeros 3 clientes: $200 de descuento en el enganche, a cambio de un testimonio y un caso de estudio.",
+        f_name: "Tu nombre", f_rest: "Nombre del restaurante", f_phone: "Teléfono", f_email: "Correo", f_city: "Ciudad", f_food: "Tipo de comida", f_msg: "Mensaje", f_send: "Enviar",
+        form_sending: "Enviando…",
+        form_ok: "Listo. Te hablamos el siguiente día hábil.",
+        form_err: "No se pudo enviar. Llama al",
         start_label: "Para empezar",
         start_h: "Tres pasos. Tú sigues cocinando.",
         s1t: "Dinos el nombre del local.", s1p: "Llama o escribe. Sin presentación y sin presión.",
@@ -647,7 +691,7 @@
         s3t: "Lo armamos. Tú cocinas.", s3p: "Ves el sitio antes de que salga. Si no se siente como el local, lo cambiamos primero.",
         cta_label: "Contacto",
         cta_h: "Dinos el nombre del local.",
-        cta_sub: "Una llamada corta alcanza. Te vas sabiendo qué plan encaja y qué implicaría el sitio.",
+        cta_sub: "Manda una nota, o llama. Te vas sabiendo qué plan encaja.",
         cta_note: "MBS Restaurants es parte de MBS & Company LLC. Jason Marcial, Nueva Jersey. El sur de Nueva Jersey y alrededores.",
         foot_about: "Sitios para cocinas de comida para llevar. Un servicio de MBS & Company LLC.",
         foot_copy: "© 2026 MBS & Company LLC"
@@ -688,6 +732,50 @@
     burger.addEventListener("click", function () { setMenu(panel.hasAttribute("hidden")); });
     panel.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+    document.getElementById("lead-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var lang = document.documentElement.lang === "es" ? "es" : "en";
+      var status = document.getElementById("lead-status");
+      var btn = document.getElementById("lead-submit");
+      var form = this;
+      status.className = "form-status";
+      status.textContent = C[lang].form_sending;
+      btn.disabled = true;
+      var data = new FormData(form);
+      try {
+        var res = await fetch("https://mbs-restaurants-api.jasonmarcial95.workers.dev/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: data.get("name"),
+            restaurantName: data.get("restaurantName"),
+            phone: data.get("phone"),
+            email: data.get("email"),
+            city: data.get("city"),
+            foodType: data.get("foodType"),
+            message: data.get("message"),
+            company_website: data.get("company_website"),
+            lang: lang
+          })
+        });
+        var payload = {};
+        try { payload = await res.json(); } catch (err) {}
+        if (!res.ok || !payload.success) throw new Error("fail");
+        status.className = "form-status ok";
+        status.textContent = C[lang].form_ok;
+        form.reset();
+      } catch (err) {
+        status.className = "form-status err";
+        status.textContent = "";
+        status.appendChild(document.createTextNode(C[lang].form_err + " "));
+        var call = document.createElement("a");
+        call.href = "tel:+16099084407";
+        call.textContent = "(609) 908-4407";
+        status.appendChild(call);
+        status.appendChild(document.createTextNode("."));
+      }
+      btn.disabled = false;
+    });
   </script>
 </body>
 </html>

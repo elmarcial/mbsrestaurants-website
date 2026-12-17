@@ -8,18 +8,59 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type',
 };
 
+// Demo orders already send from this address. Confirm it is still verified in Resend before deploying the lead route.
+const LEAD_FROM = 'MBS Restaurants <orders@mbsrestaurants.com>';
+const LEAD_TO = 'jasonm@mbsandcompany.com';
+const leadHits = new Map();
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
     if (request.method === 'OPTIONS') {
+      if (url.pathname === '/api/lead') {
+        return new Response(null, { status: 204, headers: leadCors(request) });
+      }
       return new Response(null, { headers: CORS });
     }
-    const url = new URL(request.url);
     if (request.method === 'POST' && url.pathname === '/api/demo-order') {
       return handleOrder(request, env);
+    }
+    if (request.method === 'POST' && url.pathname === '/api/lead') {
+      return handleLead(request, env);
     }
     return new Response('Not Found', { status: 404 });
   },
 };
+
+function leadCors(request) {
+  const origin = request.headers.get('Origin') || '';
+  const headers = {
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+  if (isAllowedLeadOrigin(origin)) headers['Access-Control-Allow-Origin'] = origin;
+  return headers;
+}
+
+function isAllowedLeadOrigin(origin) {
+  let host = '';
+  try { host = new URL(origin).hostname; } catch { return false; }
+  if (host === 'mbsrestaurants.com' || host === 'www.mbsrestaurants.com') return true;
+  return host.endsWith('.mbsrestaurants-website.pages.dev');
+}
+
+function leadLimited(ip) {
+  const now = Date.now();
+  const recent = (leadHits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  if (recent.length >= 5) {
+    leadHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  leadHits.set(ip, recent);
+  return false;
+}
 
 async function handleOrder(request, env) {
   let body;
@@ -145,6 +186,92 @@ function buildEmail({ restaurant, restaurantColor, customerName, orderId, items,
   </div>
 </div>
 </body></html>`;
+}
+
+async function handleLead(request, env) {
+  const headers = leadCors(request);
+  const respond = (data, status = 200) => new Response(JSON.stringify(data), {
+    status,
+    headers: { ...headers, 'Content-Type': 'application/json' },
+  });
+
+  if (!isAllowedLeadOrigin(request.headers.get('Origin') || '')) {
+    return respond({ error: 'Origin not allowed' }, 403);
+  }
+
+  let body;
+  try { body = await request.json(); } catch {
+    return respond({ error: 'Invalid JSON' }, 400);
+  }
+
+  if (String(body.company_website || '').trim()) {
+    return respond({ success: true });
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (leadLimited(ip)) return respond({ error: 'Too many requests' }, 429);
+
+  const lead = {
+    name: clean(body.name, 80),
+    restaurantName: clean(body.restaurantName, 120),
+    phone: clean(body.phone, 30),
+    email: clean(body.email, 120),
+    city: clean(body.city, 80),
+    foodType: clean(body.foodType, 80),
+    message: clean(body.message, 2000, true),
+  };
+
+  if (!lead.name || !lead.restaurantName || !lead.phone || !lead.city || !lead.foodType || !lead.message) {
+    return respond({ error: 'Missing required fields' }, 400);
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) || lead.phone.replace(/\D/g, '').length < 7) {
+    return respond({ error: 'Invalid contact' }, 400);
+  }
+
+  const subject = `New restaurant lead — ${lead.restaurantName}`;
+  const html = `<p><strong>${esc(lead.restaurantName)}</strong> in ${esc(lead.city)}</p>
+<p>${esc(lead.name)} · ${esc(lead.phone)} · ${esc(lead.email)}</p>
+<p>Food: ${esc(lead.foodType)}</p>
+<p>${esc(lead.message).replace(/\n/g, '<br>')}</p>`;
+
+  try {
+    const res = await fetch(RESEND_API, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: LEAD_FROM,
+        to: [LEAD_TO],
+        reply_to: lead.email,
+        subject,
+        html,
+      }),
+    });
+    if (!res.ok) {
+      console.error('Lead email failed', res.status);
+      return respond({ error: 'Email failed' }, 500);
+    }
+    return respond({ success: true });
+  } catch (err) {
+    console.error(err);
+    return respond({ error: 'Server error' }, 500);
+  }
+}
+
+function clean(value, max, keepBreaks) {
+  const raw = String(value || '').replace(/\r\n/g, '\n');
+  const text = keepBreaks ? raw.trim() : raw.replace(/[ \t\f\v]+/g, ' ').replace(/\n+/g, ' ').trim();
+  return text.slice(0, max);
+}
+
+function esc(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function json(data, status = 200) {
