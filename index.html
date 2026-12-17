@@ -3,506 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MBS Restaurants — See What Your Restaurant Could Look Like</title>
-  <meta name="description" content="MBS Restaurants shows local restaurant owners what a real ordering website looks like — menu, checkout, and zero platform fees." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23111'/><text x='50' y='68' font-family='sans-serif' font-size='52' text-anchor='middle'>🍽️</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>MBS Restaurants — Websites for Local Restaurants</title>
+  <meta name="description" content="MBS Restaurants designs websites for independent restaurants in South Jersey: a menu guests can read on a phone, direct ordering, and a page that looks like the dining room. A service of MBS &amp; Company LLC." />
+  <link rel="canonical" href="https://mbsrestaurants.com/" />
+  <meta name="theme-color" content="#F3EEE6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MBS Restaurants" />
+  <meta property="og:title" content="MBS Restaurants — Websites for local restaurants" />
+  <meta property="og:description" content="A menu guests can read on a phone, a way to order from you directly, and a page that looks like the dining room. South Jersey." />
+  <meta property="og:url" content="https://mbsrestaurants.com/" />
+  <meta property="og:image" content="https://mbsrestaurants.com/assets/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MBS Restaurants — Websites for local restaurants" />
+  <meta name="twitter:description" content="A menu guests can read on a phone, a way to order from you directly, and a page that looks like the dining room." />
+  <meta name="twitter:image" content="https://mbsrestaurants.com/assets/img/og.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/assets/fonts/fraunces-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "MBS Restaurants",
+    "url": "https://mbsrestaurants.com/",
+    "image": "https://mbsrestaurants.com/assets/img/og.jpg",
+    "telephone": "+1-609-287-4301",
+    "email": "jasonm@mbsandcompany.com",
+    "description": "MBS Restaurants designs websites for independent restaurants, including phone-readable menus and direct online ordering.",
+    "areaServed": { "@type": "AdministrativeArea", "name": "South Jersey" },
+    "parentOrganization": { "@type": "Organization", "name": "MBS & Company LLC" }
+  }
+  </script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/fraunces-500.woff2") format("woff2"); }
+    @font-face { font-family: "Outfit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/outfit-400.woff2") format("woff2"); }
+    @font-face { font-family: "Outfit"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/outfit-600.woff2") format("woff2"); }
     :root {
-      --font: 'Plus Jakarta Sans', sans-serif;
-      --bg: #0C0C0C;
-      --bg2: #141414;
-      --bg-light: #FAFAF7;
-      --gold: #F0B429;
-      --gold-d: #D4941A;
-      --text: #1A1A1A;
-      --text-muted: #666;
-      --text-label: #999;
-      --border: #E8E8E8;
-      --border-dark: rgba(255,255,255,0.08);
-      --mx: #C45C26;
-      --it: #1D4E35;
-      --cn: #8B1A1A;
-      --max-w: 1120px;
-      --r: 12px;
+      --paper: #F3EEE6; --paper-2: #E7E0D4; --ink: #1C1612; --muted: #5C534C;
+      --line: #D9D0C3; --tomato: #8E3428; --cream: #F7F4EE; --dark: #161311;
+      --dark-text: #F3EBDF; --brass: #8A6840;
+      --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+      --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+      --max: 1120px;
     }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font); background: var(--bg); color: #fff; -webkit-font-smoothing: antialiased; }
-
-    /* ── NAV ── */
-    nav { position: sticky; top: 0; z-index: 100; background: rgba(12,12,12,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-dark); padding: 0 48px; display: flex; align-items: center; height: 68px; gap: 32px; }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-icon { font-size: 1.4rem; line-height: 1; }
-    .nav-logo-text { font-size: 1rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
-    .nav-logo-sub { font-size: 0.7rem; color: rgba(255,255,255,0.35); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 1px; }
-    .nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-    .nav-link { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 6px; transition: color 0.15s, background 0.15s; }
-    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.06); }
-    .nav-cta { background: var(--gold); color: #111; font-size: 0.825rem; font-weight: 700; padding: 8px 18px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s; margin-left: 8px; }
-    .nav-cta:hover { opacity: 0.88; }
-    .lang-btn { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-family: var(--font); transition: all 0.15s; letter-spacing: 0.04em; margin-left: 8px; }
-    .lang-btn:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
-    .nav-burger { display: none; background: none; border: none; cursor: pointer; padding: 4px; margin-left: auto; }
-    .nav-burger span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; transition: all 0.2s; border-radius: 2px; }
-    .mobile-nav { display: none; }
-
-    /* ── HERO ── */
-    .hero { min-height: 88vh; display: flex; align-items: center; padding: 80px 48px; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,180,41,0.06) 0%, transparent 70%); pointer-events: none; }
-    .hero-inner { max-width: var(--max-w); margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-    .hero-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
-    .hero h1 { font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: #fff; margin-bottom: 20px; }
-    .hero h1 em { font-style: normal; color: var(--gold); }
-    .hero-sub { font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.6); margin-bottom: 36px; max-width: 480px; }
-    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .btn-gold { background: var(--gold); color: #111; font-size: 0.925rem; font-weight: 700; padding: 14px 28px; border-radius: 8px; text-decoration: none; transition: opacity 0.15s, transform 0.15s; display: inline-flex; align-items: center; gap: 8px; }
-    .btn-gold:hover { opacity: 0.9; transform: translateY(-1px); }
-    .btn-ghost { border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); font-size: 0.875rem; font-weight: 600; padding: 13px 24px; border-radius: 8px; text-decoration: none; transition: all 0.15s; }
-    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
-    .hero-stats { display: flex; flex-direction: column; gap: 16px; }
-    .stat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 20px 24px; }
-    .stat-num { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-    .stat-num.bad { color: #FF6B6B; }
-    .stat-num.good { color: #4ADE80; }
-    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-top: 4px; line-height: 1.4; }
-    .stat-sep { display: flex; align-items: center; gap: 12px; font-size: 0.75rem; color: rgba(255,255,255,0.2); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-    .stat-sep::before, .stat-sep::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
-
-    /* ── PROBLEM SECTION ── */
-    .problem { background: var(--bg-light); padding: 96px 48px; }
-    .problem-inner { max-width: var(--max-w); margin: 0 auto; }
-    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-label); margin-bottom: 14px; }
-    .section-h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; color: var(--text); margin-bottom: 16px; }
-    .section-sub { font-size: 1.05rem; color: var(--text-muted); line-height: 1.72; max-width: 580px; margin-bottom: 56px; }
-    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .problem-card { border-radius: var(--r); padding: 32px; }
-    .problem-card.pain { background: #FFF0F0; border: 1px solid #FFCCCC; }
-    .problem-card.solution { background: #F0FFF4; border: 1px solid #BBF7D0; }
-    .problem-card-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; padding: 4px 10px; border-radius: 20px; display: inline-block; }
-    .pain .problem-card-tag { background: #FFE0E0; color: #CC2222; }
-    .solution .problem-card-tag { background: #DCFCE7; color: #166534; }
-    .problem-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; color: var(--text); }
-    .problem-card ul { list-style: none; }
-    .problem-card ul li { font-size: 0.925rem; color: var(--text-muted); padding: 7px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px; }
-    .problem-card ul li:last-child { border-bottom: none; }
-    .pain ul li::before { content: '✕'; color: #CC2222; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
-    .solution ul li::before { content: '✓'; color: #166534; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
-
-    /* ── DEMOS SECTION ── */
-    .demos { background: var(--bg); padding: 96px 48px; }
-    .demos-inner { max-width: var(--max-w); margin: 0 auto; }
-    .demos-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-    .demos-h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; color: #fff; margin-bottom: 12px; }
-    .demos-sub { font-size: 1rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 560px; margin-bottom: 56px; }
-    .demo-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .demo-card { border-radius: 16px; overflow: hidden; text-decoration: none; color: #fff; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
-    .demo-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.4); }
-    .demo-card-hero { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; }
-    .demo-card-emoji { font-size: 5rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
-    .demo-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-    .demo-card-cuisine { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; margin-bottom: 8px; }
-    .demo-card-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .demo-card-desc { font-size: 0.875rem; line-height: 1.6; opacity: 0.7; margin-bottom: 20px; flex: 1; }
-    .demo-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-    .demo-card-tag { font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,0.12); }
-    .demo-card-cta { font-size: 0.875rem; font-weight: 700; opacity: 0.9; display: flex; align-items: center; gap: 6px; }
-    .demo-card-cta svg { transition: transform 0.15s; }
-    .demo-card:hover .demo-card-cta svg { transform: translateX(4px); }
-
-    .card-mx { background: linear-gradient(160deg, #1A0A00 0%, #3D1A00 100%); }
-    .card-mx .demo-card-hero { background: linear-gradient(135deg, #C45C26 0%, #E8703A 50%, #C45C26 100%); }
-    .card-it { background: linear-gradient(160deg, #071A0E 0%, #0F3020 100%); }
-    .card-it .demo-card-hero { background: linear-gradient(135deg, #1D4E35 0%, #2D7A52 50%, #1D4E35 100%); }
-    .card-cn { background: linear-gradient(160deg, #0F0505 0%, #1A0808 100%); }
-    .card-cn .demo-card-hero { background: linear-gradient(135deg, #7A0000 0%, #B91C1C 50%, #8B1A1A 100%); }
-
-    /* ── HOW IT WORKS ── */
-    .how { background: var(--bg2); padding: 96px 48px; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); }
-    .how-inner { max-width: var(--max-w); margin: 0 auto; }
-    .how-h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 12px; }
-    .how-sub { font-size: 1rem; color: rgba(255,255,255,0.5); max-width: 500px; line-height: 1.7; margin-bottom: 56px; }
-    .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .how-step { }
-    .how-step-num { width: 48px; height: 48px; border-radius: 12px; background: rgba(240,180,41,0.1); border: 1px solid rgba(240,180,41,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; color: var(--gold); margin-bottom: 20px; }
-    .how-step h3 { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
-    .how-step p { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
-
-    /* ── CTA SECTION ── */
-    .cta-sec { background: var(--bg-light); padding: 96px 48px; }
-    .cta-inner { max-width: 680px; margin: 0 auto; text-align: center; }
-    .cta-inner .section-label { display: block; margin-bottom: 14px; }
-    .cta-inner .section-h2 { margin-bottom: 16px; }
-    .cta-inner .section-sub { margin: 0 auto 36px; }
-    .cta-contacts { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .cta-email { display: inline-flex; align-items: center; gap: 8px; background: var(--text); color: #fff; font-size: 0.9rem; font-weight: 700; padding: 13px 24px; border-radius: 8px; text-decoration: none; transition: opacity 0.15s; }
-    .cta-email:hover { opacity: 0.85; }
-    .cta-phone { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--border); color: var(--text); font-size: 0.9rem; font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none; transition: all 0.15s; }
-    .cta-phone:hover { border-color: var(--text); }
-    .cta-note { margin-top: 20px; font-size: 0.8rem; color: var(--text-label); }
-
-    /* ── FOOTER ── */
-    footer { background: #0C0C0C; border-top: 1px solid var(--border-dark); padding: 48px; }
-    .footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
-    .footer-brand { font-size: 0.9rem; font-weight: 700; color: #fff; }
-    .footer-sub { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 4px; }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
-    .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.15s; }
-    .footer-links a:hover { color: rgba(255,255,255,0.7); }
-    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      nav { padding: 0 24px; }
-      .nav-links { display: none; }
-      .nav-burger { display: block; }
-      .mobile-nav { display: none; flex-direction: column; gap: 2px; padding: 12px 24px 16px; background: var(--bg2); border-bottom: 1px solid var(--border-dark); }
-      .mobile-nav.open { display: flex; }
-      .mobile-nav a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 1rem; font-weight: 600; padding: 10px 4px; border-bottom: 1px solid var(--border-dark); }
-      .mobile-nav a:last-child { border-bottom: none; color: var(--gold); }
-      .hero { padding: 60px 24px; min-height: auto; }
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-stats { flex-direction: row; flex-wrap: wrap; }
-      .stat-card { flex: 1; min-width: 140px; }
-      .problem, .demos, .how, .cta-sec { padding: 64px 24px; }
-      .problem-grid { grid-template-columns: 1fr; }
-      .demo-cards { grid-template-columns: 1fr; }
-      .how-steps { grid-template-columns: 1fr; }
-      footer { padding: 40px 24px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 400; font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--tomato); outline-offset: 3px; }
+    .skip { position: absolute; left: 12px; top: -48px; background: #fff; padding: 8px 12px; z-index: 100; }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .label { margin: 0 0 12px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
+    h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin: 0 0 16px; }
+    .nav {
+      position: sticky; top: 0; z-index: 40; height: 76px;
+      display: flex; align-items: center; gap: 20px;
+      padding: 0 22px; background: rgba(243, 238, 230, 0.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
     }
-    @media (max-width: 480px) {
-      .hero h1 { font-size: 2rem; }
-      .hero-actions { flex-direction: column; align-items: flex-start; }
+    .logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; margin-right: auto; }
+    .logo-mark { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; }
+    .logo-name { font-family: var(--serif); font-size: 1.2rem; letter-spacing: -0.03em; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a, .mobile-nav a { text-decoration: none; font-size: 0.95rem; font-weight: 600; color: var(--muted); padding: 8px 12px; border-radius: 4px; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-tools { display: flex; align-items: center; gap: 10px; }
+    .lang-btn, .burger {
+      background: transparent; border: 1px solid var(--line); color: var(--ink);
+      min-width: 44px; min-height: 44px; border-radius: 4px; cursor: pointer; font-weight: 600;
     }
+    .lang-btn { padding: 0 12px; letter-spacing: 0.06em; font-size: 0.8rem; }
+    .burger { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+    .burger span { display: block; width: 18px; height: 1.5px; background: var(--ink); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      padding: 0 18px; background: var(--tomato); color: #fff; text-decoration: none;
+      font-weight: 600; font-size: 0.95rem; border-radius: 4px;
+    }
+    .nav-cta:hover, .btn:hover { background: #74281E; }
+    .mobile-nav { display: none; flex-direction: column; gap: 4px; padding: 8px 18px 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .mobile-nav a { padding: 12px 8px; font-size: 1.15rem; }
+    .mobile-nav .nav-cta { margin-top: 8px; }
+    .hero { padding: 36px 0 28px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr); gap: 48px; align-items: end; min-height: calc(100svh - 140px); }
+    .hero h1 { font-size: clamp(3rem, 6.2vw, 5.5rem); margin: 0 0 18px; }
+    .hero-sub { margin: 0; max-width: 42ch; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 28px; }
+    .hero-call { color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
+    .hero-call:hover { color: var(--ink); border-color: var(--ink); }
+    .hero-figure { margin: 0; }
+    .hero-figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+    .photo-note { margin: 8px 0 0; font-size: 0.78rem; color: var(--muted); }
+    section { padding: 88px 0; }
+    .pain-intro { max-width: 46ch; color: var(--muted); margin: 0 0 40px; }
+    .pain-grid, .offer-grid, .steps { display: grid; gap: 28px 32px; }
+    .pain-grid { grid-template-columns: repeat(3, 1fr); }
+    .pain, .offer, .step { border-top: 1px solid var(--line); padding-top: 16px; }
+    .num { font-family: var(--serif); color: var(--tomato); font-size: 1.15rem; margin: 0 0 8px; }
+    .pain h3, .offer h3, .step h3 { font-size: 1.45rem; margin: 0 0 8px; }
+    .pain p, .offer p, .step p, .note { margin: 0; color: var(--muted); }
+    .band { padding: 0; }
+    .band figure { margin: 0; position: relative; }
+    .band img { width: 100%; height: min(68vh, 640px); object-fit: cover; }
+    .band figcaption {
+      position: absolute; left: 20px; bottom: 20px; max-width: min(420px, calc(100% - 40px));
+      background: var(--cream); color: var(--ink); padding: 14px 16px; font-size: 1rem;
+    }
+    .services { background: var(--cream); }
+    .split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: start; }
+    .offer-grid { grid-template-columns: 1fr 1fr; }
+    .note { margin-top: 28px; max-width: 62ch; }
+    .kitchen { margin: 28px 0 0; }
+    .kitchen img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .samples { background: var(--paper); }
+    .work-sub { max-width: 52ch; color: var(--muted); margin: 0 0 36px; }
+    .sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .sample { text-decoration: none; display: flex; flex-direction: column; min-width: 0; }
+    .sample-media { overflow: hidden; background: var(--paper-2); border-radius: 2px; }
+    .sample img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.5s ease; }
+    .sample:hover img { transform: scale(1.035); }
+    .sample-kicker { margin: 14px 0 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+    .sample h3 { margin: 0; font-size: 1.8rem; }
+    .sample-meta { margin: 4px 0 0; color: var(--muted); }
+    .sample-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 600; color: var(--tomato); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .promise { background: var(--dark); color: var(--dark-text); }
+    .promise :focus-visible { outline-color: var(--dark-text); }
+    .promise-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; }
+    .promise img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .promise p { color: rgba(243, 235, 223, 0.78); max-width: 46ch; }
+    .contact .phone {
+      display: inline-block; margin: 8px 0 4px; font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.03em; text-decoration: none; line-height: 1.1;
+    }
+    .contact .email { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 1.15rem; }
+    .contact .quiet { color: var(--muted); margin-top: 22px; max-width: 48ch; }
+    footer { background: var(--dark); color: rgba(243, 235, 223, 0.72); padding: 42px 0 32px; }
+    .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+    .foot strong { color: var(--dark-text); font-weight: 600; }
+    .foot a { color: var(--dark-text); }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .foot p { margin: 4px 0; }
+    @media (max-width: 900px) {
+      .nav-links, .nav-tools .nav-cta { display: none; }
+      .burger { display: flex; }
+      .mobile-nav:not([hidden]) { display: flex; }
+      .mobile-nav .nav-cta { display: inline-flex; width: 100%; margin-top: 8px; color: #fff; }
+      .hero-grid, .split, .promise-grid, .pain-grid, .sample-grid, .steps { grid-template-columns: 1fr; }
+      .hero-grid { min-height: 0; gap: 28px; }
+      .hero-figure img, .kitchen img { aspect-ratio: 16 / 10; max-height: 420px; }
+      section { padding: 64px 0; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sample img { transition: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy > * { animation: rise 0.7s ease both; }
+      .hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+      .hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+      .hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 <body>
-
-  <nav>
-    <a href="/" class="nav-logo">
-      <span class="nav-logo-icon">🍽️</span>
-      <div>
-        <div class="nav-logo-text" data-i18n="nav_brand">MBS Restaurants</div>
-        <div class="nav-logo-sub">by MBS &amp; Company</div>
-      </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">MBS</span>
+      <span class="logo-name">Restaurants</span>
     </a>
-    <div class="nav-links">
-      <a href="#demos" class="nav-link" data-i18n="nav_demos">Demos</a>
-      <a href="#how" class="nav-link" data-i18n="nav_how">How It Works</a>
-      <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
-      <a href="#contact" class="nav-cta" data-i18n="nav_cta">Talk to Us →</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work" data-i18n="nav_samples">Samples</a>
+      <a href="#services" data-i18n="nav_services">What you get</a>
+      <a href="#process" data-i18n="nav_process">Process</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Cambiar a español">ES</button>
+      <a class="nav-cta" href="#contact" data-i18n="nav_cta">Start a conversation</a>
+      <button class="burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <button class="lang-btn" id="lang-toggle">ES</button>
-    <button class="nav-burger" id="nav-burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="mobile-nav" id="mobile-nav">
-    <a href="#demos" data-i18n="nav_demos">Demos</a>
-    <a href="#how" data-i18n="nav_how">How It Works</a>
+  </header>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#work" data-i18n="nav_samples">Samples</a>
+    <a href="#services" data-i18n="nav_services">What you get</a>
+    <a href="#process" data-i18n="nav_process">Process</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
-    <a href="#contact" data-i18n="nav_cta">Talk to Us →</a>
+    <a class="nav-cta" href="#contact" data-i18n="nav_cta">Start a conversation</a>
   </div>
 
-  <!-- ── HERO ── -->
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div>
-        <p class="hero-eyebrow" data-i18n="hero_eyebrow">Restaurant Technology · South Jersey &amp; Beyond</p>
-        <h1 data-i18n="hero_h1">Your food. Your checkout.<br><em>Zero platform fees.</em></h1>
-        <p class="hero-sub" data-i18n="hero_sub">Local restaurants lose up to 30% of every order to DoorDash and UberEats. We build custom ordering websites that put that money back where it belongs — in your pocket.</p>
-        <div class="hero-actions">
-          <a href="#demos" class="btn-gold" data-i18n="hero_cta">See the Demos
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="label" data-i18n="hero_eyebrow">South Jersey · Websites for local restaurants</p>
+          <h1 data-i18n="hero_h1">As good online as it is on the plate.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">MBS Restaurants designs websites for independent restaurants. A menu your guests can actually read on a phone. Hours, address, and a phone number that are easy to find. And a way to order from you directly, instead of only through an app that keeps a cut.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact" data-i18n="hero_cta">Start a conversation</a>
+            <a class="hero-call" href="tel:6092874301"><span data-i18n="hero_or">or call</span> (609) 287-4301</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/home-room-800.avif 800w, /assets/img/home-room-1440.avif 1440w" sizes="(max-width: 900px) 92vw, 42vw" />
+            <source type="image/webp" srcset="/assets/img/home-room-800.webp 800w, /assets/img/home-room-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 42vw" />
+            <img src="/assets/img/home-room-1440.webp" width="1440" height="1800" alt="A warmly lit independent dining room with set tables" data-alt-en="A warmly lit independent dining room with set tables" data-alt-es="Un comedor independiente, con mesas puestas y luz cálida" fetchpriority="high" decoding="async" />
+          </picture>
+          <figcaption class="photo-note" data-i18n="hero_note">Licensed stock photograph, not a client.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <p class="label" data-i18n="pain_label">What is getting in the way</p>
+        <h2 id="problem-title" data-i18n="pain_h2">Tuesday is quiet for reasons that have nothing to do with the food.</h2>
+        <p class="pain-intro" data-i18n="pain_intro">Most owners are not short on people who already love the place. They are short on a website that does the simple things a guest needs at 6pm.</p>
+        <div class="pain-grid">
+          <article class="pain"><p class="num">01</p><h3 data-i18n="p1t">Empty weeknights</h3><p data-i18n="p1p">Someone nearby is deciding where to eat. If they cannot see the room, the food, or whether you are open, they pick the place that loaded first.</p></article>
+          <article class="pain"><p class="num">02</p><h3 data-i18n="p2t">A menu nobody opens</h3><p data-i18n="p2p">A PDF, a photo of the paper menu, or a Facebook album from two years ago. On a phone, people do not pinch and zoom. They leave.</p></article>
+          <article class="pain"><p class="num">03</p><h3 data-i18n="p3t">A site that fights the phone</h3><p data-i18n="p3p">Tiny type, sideways scrolling, a homepage that takes too long to say what you serve. The guest is on a sidewalk. You have a few seconds.</p></article>
+          <article class="pain"><p class="num">04</p><h3 data-i18n="p4t">Google has a fuzzy picture</h3><p data-i18n="p4p">Wrong hours. No photos. A link that goes nowhere useful. When someone searches for dinner in your town, you are easy to skip.</p></article>
+          <article class="pain"><p class="num">05</p><h3 data-i18n="p5t">The apps keep the relationship</h3><p data-i18n="p5p">DoorDash and Uber Eats can fill a gap. They also commonly keep 15–30% of the order, and the guest becomes their customer. Your own site is how the next order can come to you.</p></article>
+          <article class="pain"><p class="num">06</p><h3 data-i18n="p6t">Asking for a table is a chore</h3><p data-i18n="p6p">If the only way to book is to call during the rush, a lot of people will not. A page with your number, your hours, and a clear way to request a table takes that friction out.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Dining table">
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="/assets/img/home-table-900.avif 900w, /assets/img/home-table-1600.avif 1600w" sizes="100vw" />
+          <source type="image/webp" srcset="/assets/img/home-table-900.webp 900w, /assets/img/home-table-1600.webp 1600w" sizes="100vw" />
+          <img src="/assets/img/home-table-1600.webp" width="1600" height="900" alt="Guests around a restaurant table with plated dishes" data-alt-en="Guests around a restaurant table with plated dishes" data-alt-es="Comensales alrededor de una mesa, con platos servidos" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption data-i18n="break_cap">The decision happens on a phone, usually before anyone walks in.</figcaption>
+      </figure>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap split">
+        <div>
+          <p class="label" data-i18n="svc_label">What you get</p>
+          <h2 id="services-title" data-i18n="svc_h2">What a guest should find in under a minute.</h2>
+          <figure class="kitchen">
+            <picture>
+              <source type="image/avif" srcset="/assets/img/home-kitchen-720.avif 720w, /assets/img/home-kitchen-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 38vw" />
+              <source type="image/webp" srcset="/assets/img/home-kitchen-720.webp 720w, /assets/img/home-kitchen-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 38vw" />
+              <img src="/assets/img/home-kitchen-1200.webp" width="1200" height="1500" alt="Two chefs plating dishes in a working kitchen" data-alt-en="Two chefs plating dishes in a working kitchen" data-alt-es="Dos cocineros emplatando en una cocina de trabajo" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </div>
+        <div>
+          <div class="offer-grid">
+            <article class="offer"><h3 data-i18n="o1t">Your name and your food</h3><p data-i18n="o1p">A homepage with photographs of the room and the plates, and type that feels like the place. Not a template with the logo dropped in.</p></article>
+            <article class="offer"><h3 data-i18n="o2t">A menu that reads on a phone</h3><p data-i18n="o2p">Categories, descriptions, and prices, in type a person can read without zooming. Not a file they have to download.</p></article>
+            <article class="offer"><h3 data-i18n="o3t">Hours, address, one tap to call</h3><p data-i18n="o3p">The number dials. The address opens a map. A guest who has already decided should not have to hunt for you.</p></article>
+            <article class="offer"><h3 data-i18n="o4t">Ordering on your own domain</h3><p data-i18n="o4p">A cart, a checkout, and a confirmation email, the way the samples on this site already work. The samples use a pretend card. A live restaurant can take a real payment when you are ready.</p></article>
+            <article class="offer"><h3 data-i18n="o5t">English and Spanish</h3><p data-i18n="o5p">When the dining room needs both. Every sample on this site switches language from the header.</p></article>
+            <article class="offer"><h3 data-i18n="o6t">A page Google can read</h3><p data-i18n="o6p">The restaurant name, the town, and what you cook, written so a search engine can understand them. No promise about where you will rank.</p></article>
+          </div>
+          <p class="note" data-i18n="svc_note">We will not promise a certain number of new tables. Nobody honest can. What we will do is build a site you would send to a regular.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="label" data-i18n="work_label">Samples</p>
+        <h2 id="work-title" data-i18n="work_h2">Three samples. None of them are clients.</h2>
+        <p class="work-sub" data-i18n="work_sub">Casa Maria, Bella Napoli, and Golden Dragon are fictional. The ordering is not a slideshow. Add a dish, check out, and a confirmation email actually arrives. Nothing is cooked, and nothing is charged.</p>
+        <div class="sample-grid">
+          <a class="sample" href="/demo-mexican.html">
+            <div class="sample-media">
+              <picture>
+                <source type="image/avif" srcset="/assets/img/mx-tacos-720.avif 720w, /assets/img/mx-tacos-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 30vw" />
+                <source type="image/webp" srcset="/assets/img/mx-tacos-720.webp 720w, /assets/img/mx-tacos-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" />
+                <img src="/assets/img/mx-tacos-1200.webp" width="1200" height="800" alt="Three street tacos with onion and cilantro" data-alt-en="Three street tacos with onion and cilantro" data-alt-es="Tres tacos de calle con cebolla y cilantro" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <p class="sample-kicker" data-i18n="mx_kicker">Fictional sample</p>
+            <h3>Casa Maria</h3>
+            <p class="sample-meta" data-i18n="mx_meta">Mexican · Vineland, NJ</p>
+            <span class="sample-go" data-i18n="card_cta">Open the sample</span>
           </a>
-          <a href="#contact" class="btn-ghost" data-i18n="hero_cta2">Talk to Us</a>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-card">
-          <div class="stat-num bad">30%</div>
-          <div class="stat-label" data-i18n="stat1_label">Average commission taken by DoorDash &amp; UberEats on every order</div>
-        </div>
-        <div class="stat-sep" data-i18n="stat_vs">vs. your own site</div>
-        <div class="stat-card">
-          <div class="stat-num good">0%</div>
-          <div class="stat-label" data-i18n="stat2_label">Commission when customers order directly through your website</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PROBLEM ── -->
-  <section class="problem" id="problem">
-    <div class="problem-inner">
-      <p class="section-label" data-i18n="prob_label">The Problem</p>
-      <h2 class="section-h2" data-i18n="prob_h2">Every third-party order costs you money you don't have to spend.</h2>
-      <p class="section-sub" data-i18n="prob_sub">The average restaurant operates on a 3–9% profit margin. When DoorDash takes 30%, you're working for them — not for yourself.</p>
-      <div class="problem-grid">
-        <div class="problem-card pain">
-          <span class="problem-card-tag" data-i18n="prob_pain_tag">With DoorDash / UberEats</span>
-          <h3 data-i18n="prob_pain_h">What you're losing</h3>
-          <ul>
-            <li data-i18n="prob_pain_1">15–30% commission on every single order</li>
-            <li data-i18n="prob_pain_2">No direct relationship with your customers</li>
-            <li data-i18n="prob_pain_3">They own the customer data — not you</li>
-            <li data-i18n="prob_pain_4">Your restaurant competes with 50 others on the same screen</li>
-            <li data-i18n="prob_pain_5">Monthly subscription fees on top of commissions</li>
-          </ul>
-        </div>
-        <div class="problem-card solution">
-          <span class="problem-card-tag" data-i18n="prob_sol_tag">With Your Own Site</span>
-          <h3 data-i18n="prob_sol_h">What you keep</h3>
-          <ul>
-            <li data-i18n="prob_sol_1">0% commission — every dollar paid goes to you</li>
-            <li data-i18n="prob_sol_2">Your customers order from YOUR brand</li>
-            <li data-i18n="prob_sol_3">You own the customer emails and order history</li>
-            <li data-i18n="prob_sol_4">Your menu, your prices, your story — front and center</li>
-            <li data-i18n="prob_sol_5">One-time setup, no recurring platform fees</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── DEMOS ── -->
-  <section class="demos" id="demos">
-    <div class="demos-inner">
-      <p class="demos-label" data-i18n="demos_label">Live Demos</p>
-      <h2 class="demos-h2" data-i18n="demos_h2">See it for yourself.</h2>
-      <p class="demos-sub" data-i18n="demos_sub">Three fully working restaurant demos — real menus, real cart, real checkout. Pick one and place a fake order. Your email will actually receive a confirmation.</p>
-      <div class="demo-cards">
-
-        <a href="/demo-mexican.html" class="demo-card card-mx">
-          <div class="demo-card-hero"><span class="demo-card-emoji">🌮</span></div>
-          <div class="demo-card-body">
-            <p class="demo-card-cuisine" data-i18n="mx_cuisine">Mexican · Full Menu</p>
-            <p class="demo-card-name">Casa Maria</p>
-            <p class="demo-card-desc" data-i18n="mx_desc">Tacos, burritos, enchiladas, and more — a full Mexican restaurant experience with real ordering.</p>
-            <div class="demo-card-tags">
-              <span class="demo-card-tag" data-i18n="mx_t1">Tacos</span>
-              <span class="demo-card-tag" data-i18n="mx_t2">Burritos</span>
-              <span class="demo-card-tag" data-i18n="mx_t3">Enchiladas</span>
+          <a class="sample" href="/demo-italian.html">
+            <div class="sample-media">
+              <picture>
+                <source type="image/avif" srcset="/assets/img/it-pizza-720.avif 720w, /assets/img/it-pizza-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 30vw" />
+                <source type="image/webp" srcset="/assets/img/it-pizza-720.webp 720w, /assets/img/it-pizza-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" />
+                <img src="/assets/img/it-pizza-1200.webp" width="1200" height="800" alt="A margherita pizza with basil" data-alt-en="A margherita pizza with basil" data-alt-es="Una pizza margherita con albahaca" loading="lazy" decoding="async" />
+              </picture>
             </div>
-            <span class="demo-card-cta" data-i18n="demo_cta">Try Demo
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </div>
-        </a>
-
-        <a href="/demo-italian.html" class="demo-card card-it">
-          <div class="demo-card-hero"><span class="demo-card-emoji">🍕</span></div>
-          <div class="demo-card-body">
-            <p class="demo-card-cuisine" data-i18n="it_cuisine">Italian · Pizza &amp; Pasta</p>
-            <p class="demo-card-name">Bella Napoli</p>
-            <p class="demo-card-desc" data-i18n="it_desc">Authentic Neapolitan pizza and handmade pasta with a checkout flow as smooth as the food.</p>
-            <div class="demo-card-tags">
-              <span class="demo-card-tag" data-i18n="it_t1">Pizze</span>
-              <span class="demo-card-tag" data-i18n="it_t2">Paste</span>
-              <span class="demo-card-tag" data-i18n="it_t3">Antipasti</span>
+            <p class="sample-kicker" data-i18n="mx_kicker">Fictional sample</p>
+            <h3>Bella Napoli</h3>
+            <p class="sample-meta" data-i18n="it_meta">Italian · Cherry Hill, NJ</p>
+            <span class="sample-go" data-i18n="card_cta">Open the sample</span>
+          </a>
+          <a class="sample" href="/demo-chinese.html">
+            <div class="sample-media">
+              <picture>
+                <source type="image/avif" srcset="/assets/img/cn-hero-900.avif 900w, /assets/img/cn-hero-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 30vw" />
+                <source type="image/webp" srcset="/assets/img/cn-hero-900.webp 900w, /assets/img/cn-hero-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 30vw" />
+                <img src="/assets/img/cn-hero-1600.webp" width="1600" height="900" alt="A bowl of stir-fried noodles with vegetables" data-alt-en="A bowl of stir-fried noodles with vegetables" data-alt-es="Un plato de fideos salteados con verduras" loading="lazy" decoding="async" />
+              </picture>
             </div>
-            <span class="demo-card-cta" data-i18n="demo_cta">Try Demo
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </div>
-        </a>
-
-        <a href="/demo-chinese.html" class="demo-card card-cn">
-          <div class="demo-card-hero"><span class="demo-card-emoji">🥢</span></div>
-          <div class="demo-card-body">
-            <p class="demo-card-cuisine" data-i18n="cn_cuisine">Chinese · Classic Dishes</p>
-            <p class="demo-card-name">Golden Dragon</p>
-            <p class="demo-card-desc" data-i18n="cn_desc">Chicken &amp; broccoli, fried rice, dumplings and more — a premium Chinese dining experience online.</p>
-            <div class="demo-card-tags">
-              <span class="demo-card-tag" data-i18n="cn_t1">Chicken</span>
-              <span class="demo-card-tag" data-i18n="cn_t2">Fried Rice</span>
-              <span class="demo-card-tag" data-i18n="cn_t3">Dim Sum</span>
-            </div>
-            <span class="demo-card-cta" data-i18n="demo_cta">Try Demo
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── HOW IT WORKS ── -->
-  <section class="how" id="how">
-    <div class="how-inner">
-      <p class="section-label" style="color:var(--gold);" data-i18n="how_label">How It Works</p>
-      <h2 class="how-h2" data-i18n="how_h2">Three steps. No middleman.</h2>
-      <p class="how-sub" data-i18n="how_sub">We build the site. Your customers order from it. You keep everything.</p>
-      <div class="how-steps">
-        <div class="how-step">
-          <div class="how-step-num">1</div>
-          <h3 data-i18n="how1_h">We Build Your Site</h3>
-          <p data-i18n="how1_p">Custom design, your menu, your brand. No templates, no Wix. A real website that looks and works like the demos above.</p>
-        </div>
-        <div class="how-step">
-          <div class="how-step-num">2</div>
-          <h3 data-i18n="how2_h">Customers Order Directly</h3>
-          <p data-i18n="how2_p">Your customers browse your menu and place orders on YOUR site. No app downloads. No platform in the middle.</p>
-        </div>
-        <div class="how-step">
-          <div class="how-step-num">3</div>
-          <h3 data-i18n="how3_h">You Keep 100%</h3>
-          <p data-i18n="how3_p">Every dollar paid goes straight to you. No commission, no monthly platform fees. Just your food and your customers.</p>
+            <p class="sample-kicker" data-i18n="mx_kicker">Fictional sample</p>
+            <h3>Golden Dragon</h3>
+            <p class="sample-meta" data-i18n="cn_meta">Chinese · Voorhees, NJ</p>
+            <span class="sample-go" data-i18n="card_cta">Open the sample</span>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── CTA ── -->
-  <section class="cta-sec" id="contact">
-    <div class="cta-inner">
-      <span class="section-label" data-i18n="cta_label">Get Started</span>
-      <h2 class="section-h2" data-i18n="cta_h2">Ready to stop paying commissions?</h2>
-      <p class="section-sub" data-i18n="cta_sub">We start with a free conversation — no pitch, no pressure. You'll walk away knowing exactly what a site like this would cost and how fast it could pay for itself.</p>
-      <div class="cta-contacts">
-        <a href="mailto:jasonm@mbsandcompany.com" class="cta-email" data-i18n="cta_email">✉ jasonm@mbsandcompany.com</a>
-        <a href="tel:6092874301" class="cta-phone" data-i18n="cta_phone">📞 (609) 287-4301</a>
+    <section id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <p class="label" data-i18n="proc_label">Process</p>
+        <h2 id="process-title" data-i18n="proc_h2">How a site gets made.</h2>
+        <div class="steps">
+          <article class="step"><p class="num">01</p><h3 data-i18n="s1t">We talk.</h3><p data-i18n="s1p">Tell us the name of the place, what a busy Friday looks like, and what is annoying you online. Phone or email. No deck, no pressure.</p></article>
+          <article class="step"><p class="num">02</p><h3 data-i18n="s2t">We build from your menu.</h3><p data-i18n="s2p">Your dishes, your prices, your photos, your voice. If the photographs are not ready, we will say so. A real restaurant site should end up using pictures of your food, not ours.</p></article>
+          <article class="step"><p class="num">03</p><h3 data-i18n="s3t">You see it before it goes live.</h3><p data-i18n="s3p">Nothing is published on your domain until you have looked at it. If it does not feel like your restaurant, we revise it before launch.</p></article>
+        </div>
       </div>
-      <p class="cta-note" data-i18n="cta_note">Free consultation · No obligation · South Jersey &amp; surrounding areas</p>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── FOOTER ── -->
+    <section class="promise" aria-labelledby="promise-title">
+      <div class="wrap promise-grid">
+        <figure>
+          <picture>
+            <source type="image/avif" srcset="/assets/img/home-guests-840.avif 840w, /assets/img/home-guests-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 40vw" />
+            <source type="image/webp" srcset="/assets/img/home-guests-840.webp 840w, /assets/img/home-guests-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 40vw" />
+            <img src="/assets/img/home-guests-1400.webp" width="1400" height="933" alt="Friends sharing a meal at a restaurant" data-alt-en="Friends sharing a meal at a restaurant" data-alt-es="Amigos compartiendo una comida en un restaurante" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <div>
+          <h2 id="promise-title" data-i18n="prom_h">You see it before anyone else does.</h2>
+          <p data-i18n="prom_p">Nothing goes on your domain until you have looked at it and it feels like your place. If the first version misses, we change it before launch. This website, and the three samples, are the standard we are talking about.</p>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      PRICING PLACEHOLDER — Jason: no package prices are published in this repo, so none are shown.
+      When you have real numbers, a three-column block above this contact section fits:
+      a menu site, an ordering site, and ongoing updates. Each column: your price, what is included, and a link to #contact.
+    -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="label" data-i18n="cta_label">Contact</p>
+        <h2 id="contact-title" data-i18n="cta_h">Tell us about the restaurant.</h2>
+        <p class="pain-intro" data-i18n="cta_sub">A short call is enough to know whether this is a fit. You will leave with a plain answer about what the site would involve.</p>
+        <a class="phone" href="tel:6092874301">(609) 287-4301</a><br />
+        <a class="email" href="mailto:jasonm@mbsandcompany.com">jasonm@mbsandcompany.com</a>
+        <p class="quiet" data-i18n="cta_note">MBS Restaurants is part of MBS &amp; Company LLC. Jason Marcial, New Jersey. South Jersey and surrounding areas.</p>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <div class="footer-inner">
+    <div class="wrap foot">
       <div>
-        <p class="footer-brand">MBS Restaurants</p>
-        <p class="footer-sub" data-i18n="footer_sub">A service of MBS &amp; Company LLC</p>
+        <p><strong>MBS Restaurants</strong></p>
+        <p data-i18n="foot_about">Websites for local restaurants. A service of MBS &amp; Company LLC.</p>
+        <p data-i18n="foot_copy">© 2026 MBS &amp; Company LLC</p>
       </div>
-      <div class="footer-links">
-        <a href="/demo-mexican.html">Casa Maria Demo</a>
-        <a href="/demo-italian.html">Bella Napoli Demo</a>
-        <a href="/demo-chinese.html">Golden Dragon Demo</a>
-      </div>
-      <p class="footer-copy" data-i18n="footer_copy">&copy; 2026 MBS &amp; Company LLC</p>
+      <nav aria-label="Footer">
+        <a href="/demo-mexican.html">Casa Maria</a>
+        <a href="/demo-italian.html">Bella Napoli</a>
+        <a href="/demo-chinese.html">Golden Dragon</a>
+        <a href="tel:6092874301">(609) 287-4301</a>
+        <a href="mailto:jasonm@mbsandcompany.com">jasonm@mbsandcompany.com</a>
+      </nav>
     </div>
   </footer>
 
+  <!--
+    There is no separate lead form. Demo checkout posts to
+    https://mbs-restaurants-api.jasonmarcial95.workers.dev/api/demo-order
+    with the existing fields. The Worker has no other public endpoint.
+  -->
   <script>
     var C = {
       en: {
-        nav_brand:'MBS Restaurants', nav_demos:'Demos', nav_how:'How It Works', nav_contact:'Contact', nav_cta:'Talk to Us →',
-        hero_eyebrow:'Restaurant Technology · South Jersey & Beyond',
-        hero_h1:'Your food. Your checkout.<br><em>Zero platform fees.</em>',
-        hero_sub:'Local restaurants lose up to 30% of every order to DoorDash and UberEats. We build custom ordering websites that put that money back where it belongs — in your pocket.',
-        hero_cta:'See the Demos', hero_cta2:'Talk to Us',
-        stat1_label:'Average commission taken by DoorDash & UberEats on every order',
-        stat2_label:'Commission when customers order directly through your website',
-        stat_vs:'vs. your own site',
-        prob_label:'The Problem', prob_h2:'Every third-party order costs you money you don\'t have to spend.',
-        prob_sub:'The average restaurant operates on a 3–9% profit margin. When DoorDash takes 30%, you\'re working for them — not for yourself.',
-        prob_pain_tag:'With DoorDash / UberEats', prob_pain_h:'What you\'re losing',
-        prob_pain_1:'15–30% commission on every single order',
-        prob_pain_2:'No direct relationship with your customers',
-        prob_pain_3:'They own the customer data — not you',
-        prob_pain_4:'Your restaurant competes with 50 others on the same screen',
-        prob_pain_5:'Monthly subscription fees on top of commissions',
-        prob_sol_tag:'With Your Own Site', prob_sol_h:'What you keep',
-        prob_sol_1:'0% commission — every dollar paid goes to you',
-        prob_sol_2:'Your customers order from YOUR brand',
-        prob_sol_3:'You own the customer emails and order history',
-        prob_sol_4:'Your menu, your prices, your story — front and center',
-        prob_sol_5:'One-time setup, no recurring platform fees',
-        demos_label:'Live Demos', demos_h2:'See it for yourself.',
-        demos_sub:'Three fully working restaurant demos — real menus, real cart, real checkout. Pick one and place a fake order. Your email will actually receive a confirmation.',
-        mx_cuisine:'Mexican · Full Menu', mx_desc:'Tacos, burritos, enchiladas, and more — a full Mexican restaurant experience with real ordering.',
-        mx_t1:'Tacos', mx_t2:'Burritos', mx_t3:'Enchiladas',
-        it_cuisine:'Italian · Pizza & Pasta', it_desc:'Authentic Neapolitan pizza and handmade pasta with a checkout flow as smooth as the food.',
-        it_t1:'Pizze', it_t2:'Paste', it_t3:'Antipasti',
-        cn_cuisine:'Chinese · Classic Dishes', cn_desc:'Chicken & broccoli, fried rice, dumplings and more — a premium Chinese dining experience online.',
-        cn_t1:'Chicken', cn_t2:'Fried Rice', cn_t3:'Dim Sum',
-        demo_cta:'Try Demo',
-        how_label:'How It Works', how_h2:'Three steps. No middleman.', how_sub:'We build the site. Your customers order from it. You keep everything.',
-        how1_h:'We Build Your Site', how1_p:'Custom design, your menu, your brand. No templates, no Wix. A real website that looks and works like the demos above.',
-        how2_h:'Customers Order Directly', how2_p:'Your customers browse your menu and place orders on YOUR site. No app downloads. No platform in the middle.',
-        how3_h:'You Keep 100%', how3_p:'Every dollar paid goes straight to you. No commission, no monthly platform fees. Just your food and your customers.',
-        cta_label:'Get Started', cta_h2:'Ready to stop paying commissions?',
-        cta_sub:'We start with a free conversation — no pitch, no pressure. You\'ll walk away knowing exactly what a site like this would cost and how fast it could pay for itself.',
-        cta_email:'✉ jasonm@mbsandcompany.com', cta_phone:'📞 (609) 287-4301',
-        cta_note:'Free consultation · No obligation · South Jersey & surrounding areas',
-        footer_sub:'A service of MBS & Company LLC', footer_copy:'© 2026 MBS & Company LLC',
+        nav_samples: "Samples", nav_services: "What you get", nav_process: "Process", nav_contact: "Contact", nav_cta: "Start a conversation", nav_menu: "Menu",
+        hero_eyebrow: "South Jersey · Websites for local restaurants",
+        hero_h1: "As good online as it is on the plate.",
+        hero_sub: "MBS Restaurants designs websites for independent restaurants. A menu your guests can actually read on a phone. Hours, address, and a phone number that are easy to find. And a way to order from you directly, instead of only through an app that keeps a cut.",
+        hero_cta: "Start a conversation", hero_or: "or call",
+        hero_note: "Licensed stock photograph, not a client.",
+        pain_label: "What is getting in the way",
+        pain_h2: "Tuesday is quiet for reasons that have nothing to do with the food.",
+        pain_intro: "Most owners are not short on people who already love the place. They are short on a website that does the simple things a guest needs at 6pm.",
+        p1t: "Empty weeknights", p1p: "Someone nearby is deciding where to eat. If they cannot see the room, the food, or whether you are open, they pick the place that loaded first.",
+        p2t: "A menu nobody opens", p2p: "A PDF, a photo of the paper menu, or a Facebook album from two years ago. On a phone, people do not pinch and zoom. They leave.",
+        p3t: "A site that fights the phone", p3p: "Tiny type, sideways scrolling, a homepage that takes too long to say what you serve. The guest is on a sidewalk. You have a few seconds.",
+        p4t: "Google has a fuzzy picture", p4p: "Wrong hours. No photos. A link that goes nowhere useful. When someone searches for dinner in your town, you are easy to skip.",
+        p5t: "The apps keep the relationship", p5p: "DoorDash and Uber Eats can fill a gap. They also commonly keep 15–30% of the order, and the guest becomes their customer. Your own site is how the next order can come to you.",
+        p6t: "Asking for a table is a chore", p6p: "If the only way to book is to call during the rush, a lot of people will not. A page with your number, your hours, and a clear way to request a table takes that friction out.",
+        break_cap: "The decision happens on a phone, usually before anyone walks in.",
+        svc_label: "What you get", svc_h2: "What a guest should find in under a minute.",
+        o1t: "Your name and your food", o1p: "A homepage with photographs of the room and the plates, and type that feels like the place. Not a template with the logo dropped in.",
+        o2t: "A menu that reads on a phone", o2p: "Categories, descriptions, and prices, in type a person can read without zooming. Not a file they have to download.",
+        o3t: "Hours, address, one tap to call", o3p: "The number dials. The address opens a map. A guest who has already decided should not have to hunt for you.",
+        o4t: "Ordering on your own domain", o4p: "A cart, a checkout, and a confirmation email, the way the samples on this site already work. The samples use a pretend card. A live restaurant can take a real payment when you are ready.",
+        o5t: "English and Spanish", o5p: "When the dining room needs both. Every sample on this site switches language from the header.",
+        o6t: "A page Google can read", o6p: "The restaurant name, the town, and what you cook, written so a search engine can understand them. No promise about where you will rank.",
+        svc_note: "We will not promise a certain number of new tables. Nobody honest can. What we will do is build a site you would send to a regular.",
+        work_label: "Samples", work_h2: "Three samples. None of them are clients.",
+        work_sub: "Casa Maria, Bella Napoli, and Golden Dragon are fictional. The ordering is not a slideshow. Add a dish, check out, and a confirmation email actually arrives. Nothing is cooked, and nothing is charged.",
+        mx_kicker: "Fictional sample", mx_meta: "Mexican · Vineland, NJ", it_meta: "Italian · Cherry Hill, NJ", cn_meta: "Chinese · Voorhees, NJ",
+        card_cta: "Open the sample",
+        proc_label: "Process", proc_h2: "How a site gets made.",
+        s1t: "We talk.", s1p: "Tell us the name of the place, what a busy Friday looks like, and what is annoying you online. Phone or email. No deck, no pressure.",
+        s2t: "We build from your menu.", s2p: "Your dishes, your prices, your photos, your voice. If the photographs are not ready, we will say so. A real restaurant site should end up using pictures of your food, not ours.",
+        s3t: "You see it before it goes live.", s3p: "Nothing is published on your domain until you have looked at it. If it does not feel like your restaurant, we revise it before launch.",
+        prom_h: "You see it before anyone else does.",
+        prom_p: "Nothing goes on your domain until you have looked at it and it feels like your place. If the first version misses, we change it before launch. This website, and the three samples, are the standard we are talking about.",
+        cta_label: "Contact", cta_h: "Tell us about the restaurant.",
+        cta_sub: "A short call is enough to know whether this is a fit. You will leave with a plain answer about what the site would involve.",
+        cta_note: "MBS Restaurants is part of MBS & Company LLC. Jason Marcial, New Jersey. South Jersey and surrounding areas.",
+        foot_about: "Websites for local restaurants. A service of MBS & Company LLC.",
+        foot_copy: "© 2026 MBS & Company LLC"
       },
       es: {
-        nav_brand:'MBS Restaurantes', nav_demos:'Demos', nav_how:'Cómo Funciona', nav_contact:'Contacto', nav_cta:'Habla con Nosotros →',
-        hero_eyebrow:'Tecnología para Restaurantes · South Jersey y más',
-        hero_h1:'Tu comida. Tu checkout.<br><em>Cero comisiones.</em>',
-        hero_sub:'Los restaurantes locales pierden hasta el 30% de cada pedido a DoorDash y UberEats. Construimos sitios de pedidos que devuelven ese dinero donde pertenece — en tu bolsillo.',
-        hero_cta:'Ver los Demos', hero_cta2:'Habla con Nosotros',
-        stat1_label:'Comisión promedio que cobran DoorDash & UberEats por cada pedido',
-        stat2_label:'Comisión cuando los clientes piden directamente en tu sitio web',
-        stat_vs:'vs. tu propio sitio',
-        prob_label:'El Problema', prob_h2:'Cada pedido por plataforma te cuesta dinero que no tienes que gastar.',
-        prob_sub:'El restaurante promedio opera con un margen de ganancia del 3–9%. Cuando DoorDash se lleva el 30%, estás trabajando para ellos — no para ti.',
-        prob_pain_tag:'Con DoorDash / UberEats', prob_pain_h:'Lo que estás perdiendo',
-        prob_pain_1:'15–30% de comisión en cada pedido',
-        prob_pain_2:'Sin relación directa con tus clientes',
-        prob_pain_3:'Ellos tienen los datos del cliente — no tú',
-        prob_pain_4:'Tu restaurante compite con 50 más en la misma pantalla',
-        prob_pain_5:'Cuotas mensuales adicionales a las comisiones',
-        prob_sol_tag:'Con Tu Propio Sitio', prob_sol_h:'Lo que conservas',
-        prob_sol_1:'0% de comisión — cada peso va para ti',
-        prob_sol_2:'Tus clientes piden desde TU marca',
-        prob_sol_3:'Tú tienes los correos y el historial de pedidos',
-        prob_sol_4:'Tu menú, tus precios, tu historia — al frente',
-        prob_sol_5:'Configuración única, sin cuotas recurrentes de plataforma',
-        demos_label:'Demos en Vivo', demos_h2:'Compruébalo tú mismo.',
-        demos_sub:'Tres demos de restaurantes completamente funcionales — menú real, carrito real, checkout real. Escoge uno y haz un pedido falso. Tu correo recibirá una confirmación real.',
-        mx_cuisine:'Mexicano · Menú Completo', mx_desc:'Tacos, burritos, enchiladas y más — una experiencia completa de restaurante mexicano con pedidos reales.',
-        mx_t1:'Tacos', mx_t2:'Burritos', mx_t3:'Enchiladas',
-        it_cuisine:'Italiano · Pizza y Pasta', it_desc:'Pizza napolitana auténtica y pasta artesanal con un proceso de pago tan suave como la comida.',
-        it_t1:'Pizzas', it_t2:'Pastas', it_t3:'Antipastos',
-        cn_cuisine:'Chino · Platos Clásicos', cn_desc:'Pollo con brócoli, arroz frito, dumplings y más — una experiencia premium de comida china en línea.',
-        cn_t1:'Pollo', cn_t2:'Arroz Frito', cn_t3:'Dim Sum',
-        demo_cta:'Probar Demo',
-        how_label:'Cómo Funciona', how_h2:'Tres pasos. Sin intermediarios.', how_sub:'Construimos el sitio. Tus clientes hacen pedidos. Tú te quedas con todo.',
-        how1_h:'Construimos Tu Sitio', how1_p:'Diseño personalizado, tu menú, tu marca. Sin plantillas, sin Wix. Un sitio real que se ve y funciona como los demos de arriba.',
-        how2_h:'Los Clientes Piden Directo', how2_p:'Tus clientes ven tu menú y hacen pedidos en TU sitio. Sin descargar apps. Sin plataformas en el medio.',
-        how3_h:'Tú Te Quedas con el 100%', how3_p:'Cada dólar pagado va directamente a ti. Sin comisiones, sin cuotas mensuales. Solo tu comida y tus clientes.',
-        cta_label:'Empezar', cta_h2:'¿Listo para dejar de pagar comisiones?',
-        cta_sub:'Empezamos con una conversación gratuita — sin discurso de ventas, sin presión. Te irás sabiendo exactamente cuánto costaría un sitio así y qué tan rápido se pagaría solo.',
-        cta_email:'✉ jasonm@mbsandcompany.com', cta_phone:'📞 (609) 287-4301',
-        cta_note:'Consulta gratuita · Sin compromiso · South Jersey y alrededores',
-        footer_sub:'Un servicio de MBS & Company LLC', footer_copy:'© 2026 MBS & Company LLC',
+        nav_samples: "Muestras", nav_services: "Qué incluye", nav_process: "Proceso", nav_contact: "Contacto", nav_cta: "Empecemos a hablar", nav_menu: "Menú",
+        hero_eyebrow: "Sur de Nueva Jersey · Sitios para restaurantes",
+        hero_h1: "Tan bueno en línea como en el plato.",
+        hero_sub: "MBS Restaurants diseña sitios para restaurantes independientes. Un menú que se puede leer en el teléfono. Horario, dirección y teléfono fáciles de encontrar. Y una forma de pedir directo, no solo por una aplicación que se queda con una parte.",
+        hero_cta: "Empecemos a hablar", hero_or: "o llama al",
+        hero_note: "Fotografía de stock con licencia, no es un cliente.",
+        pain_label: "Lo que estorba",
+        pain_h2: "El martes está quieto por razones que no tienen que ver con la comida.",
+        pain_intro: "A la mayoría de los dueños no les faltan personas que ya quieren el lugar. Les falta un sitio que haga lo sencillo que un cliente necesita a las 6 de la tarde.",
+        p1t: "Entre semana, mesas vacías", p1p: "Alguien cerca está decidiendo dónde cenar. Si no puede ver el local, la comida o si estás abierto, elige el lugar que cargó primero.",
+        p2t: "Un menú que nadie abre", p2p: "Un PDF, una foto del menú de papel, o un álbum de Facebook de hace dos años. En el teléfono la gente no hace zoom. Se va.",
+        p3t: "Un sitio que pelea con el teléfono", p3p: "Letra diminuta, desplazamiento de lado, una portada que tarda en decir qué sirves. El cliente está en la banqueta. Tienes unos segundos.",
+        p4t: "Google tiene una idea confusa", p4p: "Horario equivocado. Sin fotos. Un enlace que no lleva a ningún lado útil. Cuando alguien busca cena en tu pueblo, es fácil saltarte.",
+        p5t: "La aplicación se queda con la relación", p5p: "DoorDash y Uber Eats pueden cubrir un hueco. También suelen quedarse con un 15–30% del pedido, y el cliente pasa a ser de ellos. Tu propio sitio es cómo el siguiente pedido puede llegar a ti.",
+        p6t: "Pedir mesa es un lío", p6p: "Si la única forma de reservar es llamar en plena hora pico, mucha gente no lo hace. Una página con tu número, tu horario y una manera clara de pedir mesa quita esa fricción.",
+        break_cap: "La decisión ocurre en un teléfono, casi siempre antes de que alguien entre.",
+        svc_label: "Qué incluye", svc_h2: "Lo que un cliente debería encontrar en menos de un minuto.",
+        o1t: "Tu nombre y tu comida", o1p: "Una portada con fotografías del local y de los platos, y una tipografía que se siente como el lugar. No una plantilla con el logo pegado.",
+        o2t: "Un menú que se lee en el teléfono", o2p: "Categorías, descripciones y precios, en un tamaño que no hay que ampliar. No un archivo para descargar.",
+        o3t: "Horario, dirección y una llamada", o3p: "El número se marca con un toque. La dirección abre el mapa. Quien ya decidió no debería tener que buscarte.",
+        o4t: "Pedidos en tu propio dominio", o4p: "Carrito, pago y un correo de confirmación, como en las muestras de este sitio. Las muestras usan una tarjeta de mentira. Un restaurante real puede cobrar de verdad cuando estés listo.",
+        o5t: "Inglés y español", o5p: "Cuando el comedor lo necesita. Cada muestra de este sitio cambia de idioma desde el encabezado.",
+        o6t: "Una página que Google puede leer", o6p: "El nombre del restaurante, el pueblo y lo que cocinas, escritos para que un buscador los entienda. Sin prometer un puesto en los resultados.",
+        svc_note: "No vamos a prometerte un número de mesas nuevas. Nadie honesto puede. Lo que sí haremos es un sitio que le enviarías a un cliente de siempre.",
+        work_label: "Muestras", work_h2: "Tres muestras. Ninguna es un cliente.",
+        work_sub: "Casa Maria, Bella Napoli y Golden Dragon son ficticios. El pedido no es una presentación. Agrega un plato, paga, y de verdad llega un correo de confirmación. No se cocina nada y no se cobra nada.",
+        mx_kicker: "Muestra ficticia", mx_meta: "Mexicano · Vineland, NJ", it_meta: "Italiano · Cherry Hill, NJ", cn_meta: "Chino · Voorhees, NJ",
+        card_cta: "Abrir la muestra",
+        proc_label: "El proceso", proc_h2: "Cómo se hace un sitio.",
+        s1t: "Hablamos.", s1p: "Cuéntanos el nombre del lugar, cómo es un viernes lleno y qué te molesta en línea. Por teléfono o por correo. Sin presentación y sin presión.",
+        s2t: "Lo armamos con tu menú.", s2p: "Tus platos, tus precios, tus fotos, tu voz. Si las fotografías todavía no están, lo decimos. El sitio de un restaurante de verdad debe terminar usando fotos de tu comida, no las nuestras.",
+        s3t: "Lo ves antes de que salga.", s3p: "Nada se publica en tu dominio hasta que lo hayas visto. Si no se siente como tu restaurante, lo corregimos antes de lanzarlo.",
+        prom_h: "Lo ves antes de que lo vea nadie más.",
+        prom_p: "Nada entra a tu dominio hasta que lo hayas mirado y se sienta como tu lugar. Si la primera versión no da en el clavo, la cambiamos antes del lanzamiento. Este sitio, y las tres muestras, son el nivel del que estamos hablando.",
+        cta_label: "Contacto", cta_h: "Cuéntanos del restaurante.",
+        cta_sub: "Una llamada corta alcanza para saber si esto encaja. Te vas con una respuesta clara de lo que implicaría el sitio.",
+        cta_note: "MBS Restaurants es parte de MBS & Company LLC. Jason Marcial, Nueva Jersey. El sur de Nueva Jersey y alrededores.",
+        foot_about: "Sitios web para restaurantes locales. Un servicio de MBS & Company LLC.",
+        foot_copy: "© 2026 MBS & Company LLC"
       }
     };
 
     function setLang(lang) {
       document.documentElement.lang = lang;
-      localStorage.setItem('mbsrLang', lang);
-      document.getElementById('lang-toggle').textContent = lang === 'en' ? 'ES' : 'EN';
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        if (C[lang][key] !== undefined) el.innerHTML = C[lang][key];
+      try { localStorage.setItem("mbsrLang", lang); } catch (e) {}
+      var toggle = document.getElementById("lang-toggle");
+      toggle.textContent = lang === "en" ? "ES" : "EN";
+      toggle.setAttribute("aria-label", lang === "en" ? "Cambiar a español" : "Switch to English");
+      document.getElementById("nav-burger").setAttribute("aria-label", C[lang].nav_menu);
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (C[lang][key] != null) el.textContent = C[lang][key];
+      });
+      document.querySelectorAll("[data-alt-en]").forEach(function (img) {
+        img.alt = img.getAttribute(lang === "es" ? "data-alt-es" : "data-alt-en");
       });
     }
-
-    (function() {
-      var saved = localStorage.getItem('mbsrLang');
-      var browser = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("mbsrLang"); } catch (e) {}
+      var browser = (navigator.language || "").toLowerCase().indexOf("es") === 0 ? "es" : "en";
       setLang(saved || browser);
     })();
-
-    document.getElementById('lang-toggle').addEventListener('click', function() {
-      setLang(document.documentElement.lang === 'en' ? 'es' : 'en');
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.lang === "en" ? "es" : "en");
     });
-    document.getElementById('nav-burger').addEventListener('click', function() {
-      document.getElementById('mobile-nav').classList.toggle('open');
-    });
-    document.querySelectorAll('.mobile-nav a').forEach(function(a) {
-      a.addEventListener('click', function() {
-        document.getElementById('mobile-nav').classList.remove('open');
-      });
-    });
+    var burger = document.getElementById("nav-burger");
+    var panel = document.getElementById("mobile-nav");
+    function setMenu(open) {
+      if (open) panel.removeAttribute("hidden");
+      else panel.setAttribute("hidden", "");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    burger.addEventListener("click", function () { setMenu(panel.hasAttribute("hidden")); });
+    panel.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
   </script>
-
 </body>
 </html>

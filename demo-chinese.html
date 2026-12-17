@@ -3,602 +3,524 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Golden Dragon — Chinese Restaurant</title>
+  <title>Golden Dragon — Sample Chinese restaurant website</title>
+  <meta name="description" content="A fictional Chinese restaurant in Voorhees, built as a working sample by MBS Restaurants. Browse the menu and place a demo order. No food is prepared and no payment is charged." />
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --font: 'Plus Jakarta Sans', sans-serif;
-      --pri: #8B1A1A; --pri-d: #6B1010; --pri-l: #A82222;
-      --gold: #D4A017; --gold-l: #FDF6E0;
-      --jade: #2A6048;
-      --bg: #FAFAF8; --bg2: #F5F0EC; --bg-dark: #0F0808;
-      --text: #1A0C0C; --text-muted: #6B4040; --text-label: #9A7070;
-      --border: #E8D8D8; --r: 12px;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; padding-bottom: 100px; }
-
-    .demo-banner { background: var(--bg-dark); color: rgba(255,255,255,0.7); font-size: 0.72rem; font-weight: 600; text-align: center; padding: 9px 16px; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .demo-banner a { color: var(--gold); text-decoration: none; font-weight: 700; }
-    .demo-banner a:hover { text-decoration: underline; }
-
-    header { background: var(--pri); color: #fff; padding: 0 48px; }
-    .header-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.15); flex-wrap: wrap; gap: 12px; }
-    .header-brand { display: flex; align-items: center; gap: 14px; }
-    .brand-icon { font-size: 2.4rem; line-height: 1; }
-    .brand-name { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
-    .brand-sub { font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 2px; }
-    .header-info { display: flex; gap: 20px; flex-wrap: wrap; }
-    .info-item { font-size: 0.78rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 5px; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-family: var(--font); transition: background 0.15s; letter-spacing: 0.04em; }
-    .lang-btn:hover { background: rgba(255,255,255,0.25); }
-    .back-link { font-size: 0.78rem; color: rgba(255,255,255,0.7); text-decoration: none; font-weight: 600; transition: color 0.15s; }
-    .back-link:hover { color: #fff; }
-
-    .cat-tabs { display: flex; overflow-x: auto; scrollbar-width: none; background: rgba(0,0,0,0.2); }
-    .cat-tabs::-webkit-scrollbar { display: none; }
-    .cat-tab { padding: 14px 22px; font-size: 0.83rem; font-weight: 600; color: rgba(255,255,255,0.6); cursor: pointer; white-space: nowrap; transition: all 0.15s; border-bottom: 3px solid transparent; background: none; border-top: none; border-left: none; border-right: none; font-family: var(--font); }
-    .cat-tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
-    .cat-tab.active { color: #fff; border-bottom-color: var(--gold); }
-
-    main { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
-    .menu-section { margin-bottom: 48px; }
-    .menu-section-title { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 4px; letter-spacing: -0.01em; }
-    .menu-section-sub { font-size: 0.82rem; color: var(--text-label); margin-bottom: 20px; }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .menu-item { background: #fff; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; transition: transform 0.15s, box-shadow 0.15s; }
-    .menu-item:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,26,26,0.1); }
-    .item-img { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; }
-    .item-body { padding: 14px 16px; }
-    .item-name { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .item-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
-    .item-footer { display: flex; align-items: center; justify-content: space-between; }
-    .item-price { font-size: 1rem; font-weight: 800; color: var(--pri); }
-    .add-btn { background: var(--pri); color: #fff; border: none; border-radius: 6px; padding: 7px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: var(--font); transition: background 0.15s, transform 0.1s; }
-    .add-btn:hover { background: var(--pri-l); transform: scale(1.04); }
-    .add-btn:active { transform: scale(0.97); }
-
-    .cart-fab { position: fixed; bottom: 28px; right: 28px; background: var(--pri); color: #fff; border: none; border-radius: 50px; padding: 14px 24px; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: var(--font); display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(139,26,26,0.45); transition: transform 0.15s, opacity 0.15s; z-index: 200; opacity: 0; pointer-events: none; }
-    .cart-fab.visible { opacity: 1; pointer-events: auto; }
-    .cart-fab:hover { transform: scale(1.04); }
-    .cart-fab-count { background: var(--gold); color: #111; border-radius: 50%; width: 22px; height: 22px; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-    .cart-fab-total { font-size: 0.82rem; font-weight: 600; opacity: 0.85; }
-
-    .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-    .cart-overlay.open { opacity: 1; pointer-events: auto; }
-    .cart-panel { position: fixed; top: 0; right: 0; height: 100%; width: 380px; max-width: 100vw; background: #fff; z-index: 310; transform: translateX(100%); transition: transform 0.25s cubic-bezier(0.4,0,0.2,1); display: flex; flex-direction: column; }
-    .cart-panel.open { transform: translateX(0); }
-    .cart-head { background: var(--pri); color: #fff; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .cart-head h2 { font-size: 1.05rem; font-weight: 700; }
-    .cart-close { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; line-height: 1; padding: 0; opacity: 0.7; transition: opacity 0.15s; }
-    .cart-close:hover { opacity: 1; }
-    .cart-body { flex: 1; overflow-y: auto; padding: 16px; }
-    .cart-empty { text-align: center; padding: 48px 24px; color: var(--text-label); }
-    .cart-empty p { font-size: 0.9rem; line-height: 1.6; }
-    .cart-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-    .cart-item:last-child { border-bottom: none; }
-    .ci-name { font-size: 0.875rem; font-weight: 600; color: var(--text); flex: 1; }
-    .ci-price { font-size: 0.825rem; color: var(--pri); font-weight: 700; }
-    .ci-qty { display: flex; align-items: center; gap: 6px; }
-    .ci-qty button { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; width: 26px; height: 26px; font-size: 0.9rem; font-weight: 700; cursor: pointer; color: var(--text); transition: background 0.12s; display: flex; align-items: center; justify-content: center; }
-    .ci-qty button:hover { background: var(--border); }
-    .ci-qty span { font-size: 0.875rem; font-weight: 600; min-width: 18px; text-align: center; }
-    .cart-foot { padding: 20px; border-top: 1px solid var(--border); background: var(--bg); }
-    .cart-totals { margin-bottom: 16px; }
-    .cart-total-row { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-muted); padding: 3px 0; }
-    .cart-total-row.grand { font-size: 1.05rem; font-weight: 800; color: var(--text); border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; }
-    .cart-total-row.grand span:last-child { color: var(--pri); }
-    .checkout-btn { width: 100%; background: var(--pri); color: #fff; border: none; border-radius: 8px; padding: 14px; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: var(--font); transition: background 0.15s; }
-    .checkout-btn:hover { background: var(--pri-l); }
-
-    .co-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 400; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-    .co-overlay.open { opacity: 1; pointer-events: auto; }
-    .co-modal { background: #fff; border-radius: 16px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; }
-    .co-head { background: var(--pri); color: #fff; padding: 24px 28px; border-radius: 16px 16px 0 0; display: flex; align-items: center; justify-content: space-between; }
-    .co-head h2 { font-size: 1.15rem; font-weight: 700; }
-    .co-close { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; opacity: 0.7; transition: opacity 0.15s; }
-    .co-close:hover { opacity: 1; }
-    .co-body { padding: 28px; }
-    .co-section-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-label); margin-bottom: 14px; }
-    .co-order-summary { background: var(--bg2); border-radius: 8px; padding: 14px 16px; margin-bottom: 24px; }
-    .co-sum-item { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); padding: 4px 0; }
-    .co-sum-item.total { font-weight: 800; font-size: 0.95rem; color: var(--pri); border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .form-group label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
-    .form-group input { border: 1.5px solid var(--border); border-radius: 7px; padding: 10px 12px; font-size: 0.9rem; font-family: var(--font); color: var(--text); transition: border-color 0.15s; background: #fff; }
-    .form-group input:focus { outline: none; border-color: var(--pri); }
-    .form-group input.fake { background: var(--bg2); color: var(--text-muted); }
-    .cc-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
-    .tc-row { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; background: var(--bg2); border-radius: 8px; padding: 14px; }
-    .tc-row input[type="checkbox"] { margin-top: 2px; accent-color: var(--pri); width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
-    .tc-row label { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; cursor: pointer; }
-    .tc-row a { color: var(--pri); font-weight: 600; }
-    .place-btn { width: 100%; background: var(--pri); color: #fff; border: none; border-radius: 8px; padding: 15px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: var(--font); transition: background 0.15s; margin-top: 4px; }
-    .place-btn:hover { background: var(--pri-l); }
-    .place-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .co-error { background: #FFF0F0; border: 1px solid #FFCCCC; color: #CC2222; border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; margin-top: 10px; display: none; }
-    .fake-note { font-size: 0.72rem; color: var(--text-label); margin-top: 4px; font-style: italic; }
-
-    .success-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-    .success-overlay.open { opacity: 1; pointer-events: auto; }
-    .success-modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; padding: 44px 36px; text-align: center; }
-    .success-icon { font-size: 3.5rem; margin-bottom: 16px; }
-    .success-modal h2 { font-size: 1.5rem; font-weight: 800; color: var(--text); margin-bottom: 10px; letter-spacing: -0.02em; }
-    .success-modal .order-num { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: var(--pri); background: var(--gold-l); padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 16px; }
-    .success-modal p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 12px; }
-    .success-modal .demo-note { font-size: 0.8rem; color: var(--text-label); background: var(--bg2); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
-    .success-back { background: var(--pri); color: #fff; border: none; border-radius: 8px; padding: 12px 28px; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: var(--font); margin-top: 8px; transition: background 0.15s; }
-    .success-back:hover { background: var(--pri-l); }
-
-    .addr-wrap { position: relative; }
-    .addr-suggestions { position: absolute; left: 0; right: 0; top: calc(100% + 2px); background: #fff; border: 1.5px solid var(--border); border-radius: 8px; z-index: 50; box-shadow: 0 4px 16px rgba(0,0,0,0.1); overflow: hidden; display: none; }
-    .addr-suggestions.open { display: block; }
-    .addr-suggestion { padding: 10px 14px; font-size: 0.82rem; cursor: pointer; color: var(--text); border-bottom: 1px solid var(--border); transition: background 0.1s; line-height: 1.4; }
-    .addr-suggestion:last-child { border-bottom: none; }
-    .addr-suggestion:hover { background: var(--bg2); }
-    .addr-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .state-select { border: 1.5px solid var(--border); border-radius: 7px; padding: 10px 10px; font-size: 0.85rem; font-family: var(--font); color: var(--text-muted); background: var(--bg2); width: 100%; cursor: pointer; }
-    .state-select:focus { outline: none; border-color: var(--pri); }
-    .pay-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
-    .pay-option { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none; }
-    .pay-option:hover { border-color: var(--pri); }
-    .pay-option input[type="radio"] { display: none; }
-    .pay-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; transition: border-color 0.15s, background 0.15s; position: relative; }
-    .pay-option input[type="radio"]:checked ~ .pay-radio { border-color: var(--pri); background: var(--pri); }
-    .pay-option input[type="radio"]:checked ~ .pay-radio::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-    .pay-option.selected { border-color: var(--pri); background: var(--gold-l); }
-    .pay-label { font-size: 0.9rem; font-weight: 600; color: var(--text); }
-
-    @media (max-width: 640px) {
-      header { padding: 0 16px; }
-      main { padding: 28px 16px; }
-      .menu-grid { grid-template-columns: 1fr 1fr; }
-      .cart-panel { width: 100vw; }
-      .co-overlay { align-items: flex-end; padding: 0; }
-      .co-modal { border-radius: 12px 12px 0 0; max-height: 95vh; }
-      .addr-row { grid-template-columns: 1fr 1fr; }
-      .addr-row .form-group:first-child { grid-column: 1 / -1; }
-    }
-  </style>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/fraunces-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/demo.css" />
 </head>
-<body>
-
+<body class="theme-cn">
+  <a class="skip" href="#menu">Skip to menu</a>
   <div class="demo-banner">
-    <span>🍽️ <span data-i18n="banner_text">MBS Restaurants Demo — No real orders · Powered by</span> <a href="/" data-i18n="banner_link">MBS &amp; Company</a></span>
-    <button class="lang-btn" id="lang-toggle" style="padding:4px 10px;font-size:0.7rem;">ES</button>
+    <p><span data-i18n="banner_text">Sample site. This restaurant is fictional. Checkout sends a real confirmation email. Nothing is cooked or charged. Built by</span> <a href="/" data-i18n="banner_link">MBS Restaurants</a></p>
+    <button class="lang-btn" id="lang-toggle" type="button">ES</button>
   </div>
-
-  <header>
-    <div class="header-top">
-      <div class="header-brand">
-        <span class="brand-icon">🐉</span>
-        <div>
-          <div class="brand-name">Golden Dragon</div>
-          <div class="brand-sub" data-i18n="brand_sub">Authentic Chinese Cuisine · Est. 1994</div>
-        </div>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="#top">
+        <div class="brand-name">Golden Dragon</div>
+        <div class="brand-sub" data-i18n="brand_sub">Authentic Chinese Cuisine · Est. 1994</div>
+      </a>
+      <div class="header-meta">
+        <span>47 Maple Ave, Voorhees, NJ</span>
+        <span data-i18n="hours">Mon–Sun 11am–10pm</span>
+        <a href="tel:8565550247">(856) 555-0247</a>
       </div>
-      <div class="header-info">
-        <span class="info-item">📍 47 Maple Ave, Voorhees, NJ</span>
-        <span class="info-item">⏰ <span data-i18n="hours">Mon–Sun 11am–10pm</span></span>
-        <span class="info-item">📞 (856) 555-0247</span>
-      </div>
-      <div class="header-actions">
-        <a href="/" class="back-link" data-i18n="back">← All Demos</a>
-      </div>
+      <a class="back-link" href="/" data-i18n="back">All samples</a>
     </div>
-    <div class="cat-tabs" id="cat-tabs">
-      <button class="cat-tab active" data-cat="starters" data-i18n="cat_starters">Starters</button>
-      <button class="cat-tab" data-cat="chicken" data-i18n="cat_chicken">Chicken</button>
-      <button class="cat-tab" data-cat="beef" data-i18n="cat_beef">Beef &amp; Pork</button>
-      <button class="cat-tab" data-cat="seafood" data-i18n="cat_seafood">Seafood</button>
-      <button class="cat-tab" data-cat="rice" data-i18n="cat_rice">Rice &amp; Noodles</button>
-      <button class="cat-tab" data-cat="desserts" data-i18n="cat_desserts">Desserts &amp; Tea</button>
-    </div>
+    <nav class="cat-tabs" id="cat-tabs" aria-label="Menu">
+        <button class="cat-tab active" type="button" data-cat="starters" data-i18n="cat_starters">Starters</button>
+        <button class="cat-tab" type="button" data-cat="chicken" data-i18n="cat_chicken">Chicken</button>
+        <button class="cat-tab" type="button" data-cat="beef" data-i18n="cat_beef">Beef & Pork</button>
+        <button class="cat-tab" type="button" data-cat="seafood" data-i18n="cat_seafood">Seafood</button>
+        <button class="cat-tab" type="button" data-cat="rice" data-i18n="cat_rice">Rice & Noodles</button>
+        <button class="cat-tab" type="button" data-cat="desserts" data-i18n="cat_desserts">Desserts & Tea</button>
+    </nav>
   </header>
 
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <picture>
+            <source type="image/avif" srcset="/assets/img/cn-hero-900.avif 900w, /assets/img/cn-hero-1600.avif 1600w" sizes="100vw" />
+            <source type="image/webp" srcset="/assets/img/cn-hero-900.webp 900w, /assets/img/cn-hero-1600.webp 1600w" sizes="100vw" />
+            <img src="/assets/img/cn-hero-1600.webp" width="1600" height="900" alt="A bowl of stir-fried noodles with vegetables" data-alt-en="A bowl of stir-fried noodles with vegetables" data-alt-es="Un plato de fideos salteados con verduras" fetchpriority="high" decoding="async" />
+          </picture>
+    </div>
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow" data-i18n="hero_kicker">Sample restaurant</p>
+        <h1>Golden Dragon</h1>
+      </div>
+      <div>
+        <p class="lede" data-i18n="hero_lede">The menu, the cart, and the checkout are here so you can see what ordering on your own site feels like. The confirmation email is real. The restaurant is not.</p>
+        <a class="order-jump" href="#menu" data-i18n="order_jump">See the menu</a>
+      </div>
+    </div>
+  </section>
+
   <main id="menu">
-    <section class="menu-section" id="sec-starters">
-      <h2 class="menu-section-title" data-i18n="cat_starters">Starters</h2>
-      <p class="menu-section-sub" data-i18n="starters_sub">Begin your feast with house favorites</p>
-      <div class="menu-grid" id="grid-starters"></div>
-    </section>
-    <section class="menu-section" id="sec-chicken">
-      <h2 class="menu-section-title" data-i18n="cat_chicken">Chicken</h2>
-      <p class="menu-section-sub" data-i18n="chicken_sub">Wok-tossed classics from our kitchen</p>
-      <div class="menu-grid" id="grid-chicken"></div>
-    </section>
-    <section class="menu-section" id="sec-beef">
-      <h2 class="menu-section-title" data-i18n="cat_beef">Beef &amp; Pork</h2>
-      <p class="menu-section-sub" data-i18n="beef_sub">Bold flavors, tender cuts</p>
-      <div class="menu-grid" id="grid-beef"></div>
-    </section>
-    <section class="menu-section" id="sec-seafood">
-      <h2 class="menu-section-title" data-i18n="cat_seafood">Seafood</h2>
-      <p class="menu-section-sub" data-i18n="seafood_sub">Fresh from the ocean to your table</p>
-      <div class="menu-grid" id="grid-seafood"></div>
-    </section>
-    <section class="menu-section" id="sec-rice">
-      <h2 class="menu-section-title" data-i18n="cat_rice">Rice &amp; Noodles</h2>
-      <p class="menu-section-sub" data-i18n="rice_sub">Wok-fried staples and hand-pulled noodles</p>
-      <div class="menu-grid" id="grid-rice"></div>
-    </section>
-    <section class="menu-section" id="sec-desserts">
-      <h2 class="menu-section-title" data-i18n="cat_desserts">Desserts &amp; Tea</h2>
-      <p class="menu-section-sub" data-i18n="desserts_sub">A sweet finish to your meal</p>
-      <div class="menu-grid" id="grid-desserts"></div>
-    </section>
+
+      <section class="menu-section" id="sec-starters">
+        <figure class="cat-photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/cn-starters-720.avif 720w, /assets/img/cn-starters-1200.avif 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <source type="image/webp" srcset="/assets/img/cn-starters-720.webp 720w, /assets/img/cn-starters-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <img src="/assets/img/cn-starters-1200.webp" width="1200" height="800" alt="Dumplings in broth with chopsticks" data-alt-en="Dumplings in broth with chopsticks" data-alt-es="Dumplings en caldo con palillos" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <h2 class="menu-section-title" data-i18n="cat_starters">Starters</h2>
+        <p class="menu-section-sub" data-i18n="starters_sub">Begin your feast with house favorites</p>
+        <div class="menu-list" id="grid-starters"></div>
+      </section>
+
+      <section class="menu-section" id="sec-chicken">
+        <figure class="cat-photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/cn-chicken-720.avif 720w, /assets/img/cn-chicken-1200.avif 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <source type="image/webp" srcset="/assets/img/cn-chicken-720.webp 720w, /assets/img/cn-chicken-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <img src="/assets/img/cn-chicken-1200.webp" width="1200" height="800" alt="A chef cooking over a high flame in a wok" data-alt-en="A chef cooking over a high flame in a wok" data-alt-es="Un cocinero trabajando un wok a fuego alto" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <h2 class="menu-section-title" data-i18n="cat_chicken">Chicken</h2>
+        <p class="menu-section-sub" data-i18n="chicken_sub">Wok-tossed classics from our kitchen</p>
+        <div class="menu-list" id="grid-chicken"></div>
+      </section>
+
+      <section class="menu-section" id="sec-beef">
+        <figure class="cat-photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/cn-beef-720.avif 720w, /assets/img/cn-beef-1200.avif 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <source type="image/webp" srcset="/assets/img/cn-beef-720.webp 720w, /assets/img/cn-beef-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <img src="/assets/img/cn-beef-1200.webp" width="1200" height="800" alt="Glazed pork ribs on a wooden board" data-alt-en="Glazed pork ribs on a wooden board" data-alt-es="Costillas glaseadas sobre una tabla de madera" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <h2 class="menu-section-title" data-i18n="cat_beef">Beef & Pork</h2>
+        <p class="menu-section-sub" data-i18n="beef_sub">Bold flavors, tender cuts</p>
+        <div class="menu-list" id="grid-beef"></div>
+      </section>
+
+      <section class="menu-section" id="sec-seafood">
+        <figure class="cat-photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/cn-seafood-720.avif 720w, /assets/img/cn-seafood-1200.avif 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <source type="image/webp" srcset="/assets/img/cn-seafood-720.webp 720w, /assets/img/cn-seafood-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <img src="/assets/img/cn-seafood-1200.webp" width="1200" height="800" alt="A bowl of shrimp with rice and scallions" data-alt-en="A bowl of shrimp with rice and scallions" data-alt-es="Un bowl de camarón con arroz y cebollín" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <h2 class="menu-section-title" data-i18n="cat_seafood">Seafood</h2>
+        <p class="menu-section-sub" data-i18n="seafood_sub">Fresh from the ocean to your table</p>
+        <div class="menu-list" id="grid-seafood"></div>
+      </section>
+
+      <section class="menu-section" id="sec-rice">
+        <figure class="cat-photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/cn-rice-720.avif 720w, /assets/img/cn-rice-1200.avif 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <source type="image/webp" srcset="/assets/img/cn-rice-720.webp 720w, /assets/img/cn-rice-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <img src="/assets/img/cn-rice-1200.webp" width="1200" height="800" alt="A plate of fried rice with vegetables" data-alt-en="A plate of fried rice with vegetables" data-alt-es="Un plato de arroz frito con verduras" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <h2 class="menu-section-title" data-i18n="cat_rice">Rice & Noodles</h2>
+        <p class="menu-section-sub" data-i18n="rice_sub">Wok-fried staples and hand-pulled noodles</p>
+        <div class="menu-list" id="grid-rice"></div>
+      </section>
+
+      <section class="menu-section" id="sec-desserts">
+        <figure class="cat-photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/cn-tea-720.avif 720w, /assets/img/cn-tea-1200.avif 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <source type="image/webp" srcset="/assets/img/cn-tea-720.webp 720w, /assets/img/cn-tea-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 880px" />
+            <img src="/assets/img/cn-tea-1200.webp" width="1200" height="800" alt="A ceramic teapot and a cup of tea" data-alt-en="A ceramic teapot and a cup of tea" data-alt-es="Una tetera de cerámica y una taza de té" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <h2 class="menu-section-title" data-i18n="cat_desserts">Desserts & Tea</h2>
+        <p class="menu-section-sub" data-i18n="desserts_sub">A sweet finish to your meal</p>
+        <div class="menu-list" id="grid-desserts"></div>
+      </section>
   </main>
 
-  <button class="cart-fab" id="cart-fab" onclick="openCart()">
-    🛒 <span data-i18n="cart_btn">My Order</span>
+  <footer class="demo-foot">
+    <div class="demo-foot-inner">
+      <p data-i18n="foot_p">Want a site like this for your restaurant? This sample was built by MBS Restaurants, part of MBS & Company LLC.</p>
+      <p><a href="tel:6092874301">(609) 287-4301</a> · <a href="mailto:jasonm@mbsandcompany.com">jasonm@mbsandcompany.com</a></p>
+    </div>
+  </footer>
+
+  <button class="cart-fab" id="cart-fab" type="button" onclick="openCart()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 7h12l-1 12H7L6 7z" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V6a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span data-i18n="cart_btn">My Order</span>
     <span class="cart-fab-count" id="cart-count">0</span>
     <span class="cart-fab-total" id="cart-fab-total">$0.00</span>
   </button>
 
   <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
-  <div class="cart-panel" id="cart-panel">
+  <div class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
     <div class="cart-head">
-      <h2 data-i18n="cart_title">Your Order</h2>
-      <button class="cart-close" onclick="closeCart()">×</button>
+      <h2 id="cart-title" data-i18n="cart_title">Your Order</h2>
+      <button class="cart-close" type="button" onclick="closeCart()" data-aria-en="Close" data-aria-es="Cerrar" aria-label="Close">×</button>
     </div>
     <div class="cart-body" id="cart-body"></div>
     <div class="cart-foot" id="cart-foot" style="display:none">
       <div class="cart-totals" id="cart-totals"></div>
-      <button class="checkout-btn" onclick="openCheckout()" data-i18n="checkout_btn">Proceed to Checkout →</button>
+      <button class="checkout-btn" type="button" onclick="openCheckout()" data-i18n="checkout_btn">Proceed to Checkout →</button>
     </div>
   </div>
 
   <div class="co-overlay" id="co-overlay">
-    <div class="co-modal">
+    <div class="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
       <div class="co-head">
-        <h2 data-i18n="co_title">Checkout</h2>
-        <button class="co-close" onclick="closeCheckout()">×</button>
+        <h2 id="co-title" data-i18n="co_title">Checkout</h2>
+        <button class="co-close" type="button" onclick="closeCheckout()" data-aria-en="Close" data-aria-es="Cerrar" aria-label="Close">×</button>
       </div>
       <div class="co-body">
         <p class="co-section-title" data-i18n="co_order_lbl">Your Order</p>
         <div class="co-order-summary" id="co-summary"></div>
         <p class="co-section-title" data-i18n="co_contact_lbl">Contact Information</p>
         <div class="form-row">
-          <div class="form-group"><label data-i18n="f_name">Full Name</label><input type="text" id="f-name" autocomplete="name" /></div>
-          <div class="form-group"><label data-i18n="f_phone">Phone</label><input type="tel" id="f-phone" class="fake" placeholder="(555) 000-0000" /></div>
+          <div class="form-group">
+            <label for="f-name" data-i18n="f_name">Full Name</label>
+            <input type="text" id="f-name" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="f-phone" data-i18n="f_phone">Phone</label>
+            <input type="tel" id="f-phone" class="fake" placeholder="(555) 000-0000" />
+          </div>
         </div>
         <div class="form-group">
-          <label data-i18n="f_email">Email <span style="color:var(--pri);">*</span></label>
+          <label for="f-email" data-i18n="f_email">Email</label>
           <input type="email" id="f-email" autocomplete="email" />
           <span class="fake-note" data-i18n="f_email_note">* You will receive a real demo confirmation email here</span>
         </div>
-        <p class="co-section-title" style="margin-top:20px;" data-i18n="co_address_lbl">Delivery Address</p>
+        <p class="co-section-title" data-i18n="co_address_lbl">Delivery Address</p>
         <div class="form-group addr-wrap">
-          <label data-i18n="f_street">Street Address</label>
+          <label for="f-street" data-i18n="f_street">Street Address</label>
           <input type="text" id="f-street" class="fake" placeholder="123 Main Street" autocomplete="off" />
           <div class="addr-suggestions" id="addr-suggestions"></div>
         </div>
         <div class="addr-row">
-          <div class="form-group"><label data-i18n="f_city">City</label><input type="text" id="f-city" class="fake" placeholder="Voorhees" /></div>
-          <div class="form-group"><label data-i18n="f_state">State</label><select id="f-state" class="state-select fake"><option value="">—</option><option value="AL">AL — Alabama</option><option value="AK">AK — Alaska</option><option value="AZ">AZ — Arizona</option><option value="AR">AR — Arkansas</option><option value="CA">CA — California</option><option value="CO">CO — Colorado</option><option value="CT">CT — Connecticut</option><option value="DE">DE — Delaware</option><option value="FL">FL — Florida</option><option value="GA">GA — Georgia</option><option value="HI">HI — Hawaii</option><option value="ID">ID — Idaho</option><option value="IL">IL — Illinois</option><option value="IN">IN — Indiana</option><option value="IA">IA — Iowa</option><option value="KS">KS — Kansas</option><option value="KY">KY — Kentucky</option><option value="LA">LA — Louisiana</option><option value="ME">ME — Maine</option><option value="MD">MD — Maryland</option><option value="MA">MA — Massachusetts</option><option value="MI">MI — Michigan</option><option value="MN">MN — Minnesota</option><option value="MS">MS — Mississippi</option><option value="MO">MO — Missouri</option><option value="MT">MT — Montana</option><option value="NE">NE — Nebraska</option><option value="NV">NV — Nevada</option><option value="NH">NH — New Hampshire</option><option value="NJ">NJ — New Jersey</option><option value="NM">NM — New Mexico</option><option value="NY">NY — New York</option><option value="NC">NC — North Carolina</option><option value="ND">ND — North Dakota</option><option value="OH">OH — Ohio</option><option value="OK">OK — Oklahoma</option><option value="OR">OR — Oregon</option><option value="PA">PA — Pennsylvania</option><option value="RI">RI — Rhode Island</option><option value="SC">SC — South Carolina</option><option value="SD">SD — South Dakota</option><option value="TN">TN — Tennessee</option><option value="TX">TX — Texas</option><option value="UT">UT — Utah</option><option value="VT">VT — Vermont</option><option value="VA">VA — Virginia</option><option value="WA">WA — Washington</option><option value="WV">WV — West Virginia</option><option value="WI">WI — Wisconsin</option><option value="WY">WY — Wyoming</option><option value="DC">DC — Washington D.C.</option></select></div>
-          <div class="form-group"><label data-i18n="f_zip">ZIP</label><input type="text" id="f-zip" class="fake" placeholder="08043" maxlength="5" /></div>
+          <div class="form-group"><label for="f-city" data-i18n="f_city">City</label><input type="text" id="f-city" class="fake" placeholder="Voorhees" /></div>
+          <div class="form-group"><label for="f-state" data-i18n="f_state">State</label><select id="f-state" class="state-select fake" aria-label="State"><option value="">—</option><option value="AL">AL — Alabama</option><option value="AK">AK — Alaska</option><option value="AZ">AZ — Arizona</option><option value="AR">AR — Arkansas</option><option value="CA">CA — California</option><option value="CO">CO — Colorado</option><option value="CT">CT — Connecticut</option><option value="DE">DE — Delaware</option><option value="FL">FL — Florida</option><option value="GA">GA — Georgia</option><option value="HI">HI — Hawaii</option><option value="ID">ID — Idaho</option><option value="IL">IL — Illinois</option><option value="IN">IN — Indiana</option><option value="IA">IA — Iowa</option><option value="KS">KS — Kansas</option><option value="KY">KY — Kentucky</option><option value="LA">LA — Louisiana</option><option value="ME">ME — Maine</option><option value="MD">MD — Maryland</option><option value="MA">MA — Massachusetts</option><option value="MI">MI — Michigan</option><option value="MN">MN — Minnesota</option><option value="MS">MS — Mississippi</option><option value="MO">MO — Missouri</option><option value="MT">MT — Montana</option><option value="NE">NE — Nebraska</option><option value="NV">NV — Nevada</option><option value="NH">NH — New Hampshire</option><option value="NJ">NJ — New Jersey</option><option value="NM">NM — New Mexico</option><option value="NY">NY — New York</option><option value="NC">NC — North Carolina</option><option value="ND">ND — North Dakota</option><option value="OH">OH — Ohio</option><option value="OK">OK — Oklahoma</option><option value="OR">OR — Oregon</option><option value="PA">PA — Pennsylvania</option><option value="RI">RI — Rhode Island</option><option value="SC">SC — South Carolina</option><option value="SD">SD — South Dakota</option><option value="TN">TN — Tennessee</option><option value="TX">TX — Texas</option><option value="UT">UT — Utah</option><option value="VT">VT — Vermont</option><option value="VA">VA — Virginia</option><option value="WA">WA — Washington</option><option value="WV">WV — West Virginia</option><option value="WI">WI — Wisconsin</option><option value="WY">WY — Wyoming</option><option value="DC">DC — Washington D.C.</option></select></div>
+          <div class="form-group"><label for="f-zip" data-i18n="f_zip">ZIP</label><input type="text" id="f-zip" class="fake" placeholder="08043" maxlength="5" /></div>
         </div>
-        <p class="co-section-title" style="margin-top:20px;" data-i18n="co_payment_lbl">Payment Method</p>
+        <p class="co-section-title" data-i18n="co_payment_lbl">Payment Method</p>
         <div class="pay-options">
-          <label class="pay-option"><input type="radio" name="pay-method" value="apple" /><span class="pay-radio"></span><span class="pay-label">🍎 Apple Pay</span></label>
-          <label class="pay-option"><input type="radio" name="pay-method" value="paypal" /><span class="pay-radio"></span><span class="pay-label">🅿️ PayPal</span></label>
-          <label class="pay-option"><input type="radio" name="pay-method" value="card" /><span class="pay-radio"></span><span class="pay-label" data-i18n="pay_card">💳 Debit / Credit Card</span></label>
+          <label class="pay-option"><input type="radio" name="pay-method" value="apple" /><span class="pay-radio"></span><span class="pay-label">Apple Pay</span></label>
+          <label class="pay-option"><input type="radio" name="pay-method" value="paypal" /><span class="pay-radio"></span><span class="pay-label">PayPal</span></label>
+          <label class="pay-option"><input type="radio" name="pay-method" value="card" /><span class="pay-radio"></span><span class="pay-label" data-i18n="pay_card">Debit / Credit Card</span></label>
         </div>
         <div id="cc-fields" style="display:none;margin-top:14px;">
-          <div class="form-group"><label data-i18n="f_name_card">Name on Card</label><input type="text" id="f-name-card" class="fake" /></div>
-          <div class="form-group"><label data-i18n="f_card">Card Number</label><input type="text" id="f-card" class="fake" placeholder="4111 1111 1111 1111" maxlength="19" /></div>
+          <div class="form-group"><label for="f-name-card" data-i18n="f_name_card">Name on Card</label><input type="text" id="f-name-card" class="fake" /></div>
+          <div class="form-group"><label for="f-card" data-i18n="f_card">Card Number</label><input type="text" id="f-card" class="fake" placeholder="4111 1111 1111 1111" maxlength="19" inputmode="numeric" /></div>
           <div class="form-row">
-            <div class="form-group"><label data-i18n="f_expiry">Expiry</label><input type="text" id="f-expiry" class="fake" placeholder="MM/YY" maxlength="5" /></div>
-            <div class="form-group"><label>CVV</label><input type="text" id="f-cvv" class="fake" placeholder="123" maxlength="4" /></div>
+            <div class="form-group"><label for="f-expiry" data-i18n="f_expiry">Expiry</label><input type="text" id="f-expiry" class="fake" placeholder="MM/YY" maxlength="5" inputmode="numeric" /></div>
+            <div class="form-group"><label for="f-cvv">CVV</label><input type="text" id="f-cvv" class="fake" placeholder="123" maxlength="4" inputmode="numeric" /></div>
           </div>
         </div>
         <div class="tc-row">
           <input type="checkbox" id="tc-check" />
           <label for="tc-check" data-i18n="tc_text">I understand this is a <strong>demo site</strong> — no food will be delivered and no payment will be charged. My email will receive a demo confirmation. I agree to the <a href="#" onclick="showTerms();return false;">Demo Terms</a>.</label>
         </div>
-        <button class="place-btn" id="place-btn" onclick="placeOrder()" data-i18n="place_btn">Place Order →</button>
-        <div class="co-error" id="co-error"></div>
+        <button class="place-btn" id="place-btn" type="button" onclick="placeOrder()" data-i18n="place_btn">Place Order →</button>
+        <div class="co-error" id="co-error" role="alert"></div>
       </div>
     </div>
   </div>
 
   <div class="success-overlay" id="success-overlay">
-    <div class="success-modal">
-      <div class="success-icon">✅</div>
-      <h2 data-i18n="success_h">Order Placed!</h2>
+    <div class="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 56 56" width="56" height="56" fill="none"><circle cx="28" cy="28" r="26" stroke="currentColor" stroke-width="2"/><path d="M17 29l7 7 15-16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="success-title" data-i18n="success_h">Order Placed!</h2>
       <div class="order-num" id="success-order-num">DEMO-XXXXXX</div>
       <p data-i18n="success_p1">Check your inbox — a demo order confirmation is on its way to you.</p>
       <div class="demo-note" data-i18n="success_note">This is a demo. No food will be prepared or delivered. This is what your real customers would see after ordering from your restaurant's website.</div>
-      <button class="success-back" onclick="closeSuccess()" data-i18n="success_back">Back to Menu</button>
+      <button class="success-back" type="button" onclick="closeSuccess()" data-i18n="success_back">Back to Menu</button>
     </div>
   </div>
 
   <script>
-    var MENU = {
-      starters: [
-        { id:'st1', emoji:'🥟', name:'Pork Dumplings (6 pcs)', desc_en:'Pan-fried dumplings filled with pork and ginger, served with soy dipping sauce.', desc_es:'Empanadillas de cerdo y jengibre fritas al sartén con salsa de soya.', price:8.99 },
-        { id:'st2', emoji:'🍜', name:'Wonton Soup', desc_en:'Pork and shrimp wontons in a light, aromatic ginger-scallion broth.', desc_es:'Wontons de cerdo y camarón en un caldo aromático de jengibre y cebollín.', price:7.99 },
-        { id:'st3', emoji:'🌿', name:'Spring Rolls (2 pcs)', desc_en:'Crispy rolls filled with seasoned vegetables and vermicelli noodles.', desc_es:'Rollos crujientes rellenos de verduras sazonadas y fideos de arroz.', price:6.49 },
-        { id:'st4', emoji:'🦐', name:'Shrimp Toast (4 pcs)', desc_en:'Minced shrimp on toasted bread, deep-fried golden with sesame seeds.', desc_es:'Camarón molido sobre pan tostado, frito dorado con semillas de ajonjolí.', price:9.49 },
-        { id:'st5', emoji:'🥗', name:'Scallion Pancake', desc_en:'Flaky, layered pan-fried bread with green onions and chili oil.', desc_es:'Pan frito con capas hojaldradas, cebollín y aceite de chile.', price:6.99 },
-      ],
-      chicken: [
-        { id:'ch1', emoji:'🥦', name:'Chicken & Broccoli', desc_en:'Tender chicken and fresh broccoli in a savory garlic-oyster sauce.', desc_es:'Pollo tierno y brócoli fresco en salsa de ajo y ostión.', price:14.99 },
-        { id:'ch2', emoji:'🌶️', name:'General Tso\'s Chicken', desc_en:'Crispy chicken in a sweet, spicy, and tangy General Tso\'s glaze.', desc_es:'Pollo crujiente en glaseado agridulce y picante del General Tso.', price:15.99 },
-        { id:'ch3', emoji:'🥜', name:'Kung Pao Chicken', desc_en:'Diced chicken, peanuts, dried chilies, and scallions in a bold sauce.', desc_es:'Pollo en cubos, cacahuates, chiles secos y cebollín en salsa intensa.', price:14.99 },
-        { id:'ch4', emoji:'🍋', name:'Lemon Chicken', desc_en:'Lightly battered chicken breast with a bright, fresh lemon-honey sauce.', desc_es:'Pechuga empanizada suavemente con salsa fresca de limón y miel.', price:15.49 },
-        { id:'ch5', emoji:'🫚', name:'Sesame Chicken', desc_en:'Golden-fried chicken coated in a rich sesame and honey glaze.', desc_es:'Pollo frito cubierto con glaseado de ajonjolí y miel.', price:15.99 },
-      ],
-      beef: [
-        { id:'bf1', emoji:'🥦', name:'Beef with Broccoli', desc_en:'Wok-seared flank steak and broccoli in a rich brown garlic sauce.', desc_es:'Filete salteado al wok con brócoli en salsa oscura de ajo.', price:16.99 },
-        { id:'bf2', emoji:'🧅', name:'Mongolian Beef', desc_en:'Tender beef strips with green onions in a sweet soy and hoisin sauce.', desc_es:'Tiras de res tiernas con cebollín en salsa dulce de soya y hoisin.', price:17.49 },
-        { id:'bf3', emoji:'🌶️', name:'Hunan Beef', desc_en:'Spicy-sauced beef with garlic, ginger, and fresh vegetables.', desc_es:'Res en salsa picante con ajo, jengibre y verduras frescas.', price:16.99 },
-        { id:'bf4', emoji:'🍖', name:'BBQ Spare Ribs', desc_en:'Slow-cooked pork ribs glazed with our house hoisin-honey BBQ sauce.', desc_es:'Costillas de cerdo cocidas a fuego lento con salsa BBQ de hoisin y miel.', price:18.99 },
-      ],
-      seafood: [
-        { id:'sf1', emoji:'🍤', name:'Shrimp with Lobster Sauce', desc_en:'Jumbo shrimp in a savory egg-drop sauce with ground pork and garlic.', desc_es:'Camarones jumbo en salsa de huevo con cerdo molido y ajo.', price:18.49 },
-        { id:'sf2', emoji:'🥦', name:'Shrimp & Broccoli', desc_en:'Plump shrimp and fresh broccoli sautéed in light garlic sauce.', desc_es:'Camarones frescos y brócoli salteados en salsa ligera de ajo.', price:17.99 },
-        { id:'sf3', emoji:'🦞', name:'Scallops with Vegetables', desc_en:'Sea scallops stir-fried with snap peas, carrots, and mushrooms.', desc_es:'Vieiras salteadas con ejotes, zanahorias y champiñones.', price:21.99 },
-        { id:'sf4', emoji:'🐟', name:'Steamed Whole Fish', desc_en:'Whole tilapia steamed with ginger, scallions, and soy oil (market style).', desc_es:'Tilapia entera al vapor con jengibre, cebollín y aceite de soya.', price:22.99 },
-      ],
-      rice: [
-        { id:'ri1', emoji:'🍚', name:'Shrimp Fried Rice', desc_en:'Wok-fried rice with shrimp, egg, peas, and carrots.', desc_es:'Arroz frito al wok con camarón, huevo, chícharos y zanahorias.', price:13.99 },
-        { id:'ri2', emoji:'🍳', name:'House Special Fried Rice', desc_en:'Chicken, beef, shrimp, and vegetables tossed in wok-fried rice.', desc_es:'Pollo, res, camarón y verduras salteados en arroz frito al wok.', price:15.49 },
-        { id:'ri3', emoji:'🍝', name:'Lo Mein (Chicken)', desc_en:'Soft egg noodles with chicken, cabbage, carrots, and soy sauce.', desc_es:'Fideos de huevo suaves con pollo, col, zanahorias y salsa de soya.', price:13.99 },
-        { id:'ri4', emoji:'🍜', name:'Beef Chow Fun', desc_en:'Wide rice noodles wok-tossed with flank steak, bean sprouts, and scallions.', desc_es:'Fideos anchos de arroz salteados con filete, brotes de soya y cebollín.', price:15.99 },
-        { id:'ri5', emoji:'🌿', name:'Vegetable Fried Rice', desc_en:'Wok-fried rice with seasonal vegetables, garlic, and sesame oil. Vegan.', desc_es:'Arroz frito con verduras de temporada, ajo y aceite de ajonjolí. Vegano.', price:12.49 },
-      ],
-      desserts: [
-        { id:'de1', emoji:'🥭', name:'Mango Pudding', desc_en:'Silky smooth mango pudding topped with fresh mango and coconut cream.', desc_es:'Pudín de mango sedoso con mango fresco y crema de coco.', price:5.99 },
-        { id:'de2', emoji:'🍡', name:'Sesame Balls (3 pcs)', desc_en:'Crispy glutinous rice balls filled with red bean paste and rolled in sesame.', desc_es:'Bolitas crujientes de arroz glutinoso rellenas de pasta de frijol rojo y ajonjolí.', price:6.49 },
-        { id:'de3', emoji:'🍪', name:'Fortune Cookies (4 pcs)', desc_en:'Classic golden fortune cookies, freshly baked.', desc_es:'Clásicas galletas de la fortuna doradas, recién horneadas.', price:3.49 },
-        { id:'de4', emoji:'🍵', name:'Jasmine Tea (pot)', desc_en:'Fragrant whole-leaf jasmine tea served in a traditional clay pot.', desc_es:'Té de jazmín aromático de hoja entera servido en tetera de barro.', price:4.99 },
-        { id:'de5', emoji:'🧃', name:'Lychee Juice', desc_en:'Chilled lychee nectar, naturally sweet and refreshing.', desc_es:'Néctar de lichi frío, naturalmente dulce y refrescante.', price:3.99 },
-      ]
-    };
 
-    var LANG = {
-      en: {
-        banner_text:'MBS Restaurants Demo — No real orders · Powered by', banner_link:'MBS & Company',
-        brand_sub:'Authentic Chinese Cuisine · Est. 1994', hours:'Mon–Sun 11am–10pm', back:'← All Demos',
-        cat_starters:'Starters', cat_chicken:'Chicken', cat_beef:'Beef & Pork', cat_seafood:'Seafood', cat_rice:'Rice & Noodles', cat_desserts:'Desserts & Tea',
-        starters_sub:'Begin your feast with house favorites', chicken_sub:'Wok-tossed classics from our kitchen',
-        beef_sub:'Bold flavors, tender cuts', seafood_sub:'Fresh from the ocean to your table',
-        rice_sub:'Wok-fried staples and hand-pulled noodles', desserts_sub:'A sweet finish to your meal',
-        add_btn:'Add +', cart_btn:'My Order', cart_title:'Your Order',
-        cart_empty:'Your cart is empty.\nAdd something delicious!',
-        subtotal_lbl:'Subtotal', delivery_lbl:'Delivery', tax_lbl:'Tax (6.625%)', total_lbl:'Total',
-        checkout_btn:'Proceed to Checkout →', co_title:'Checkout', co_order_lbl:'Your Order',
-        co_contact_lbl:'Contact Information', co_address_lbl:'Delivery Address', co_payment_lbl:'Payment Method',
-        f_name:'Full Name', f_phone:'Phone', f_email:'Email', f_email_note:'* You will receive a real demo confirmation email here',
-        f_street:'Street Address', f_city:'City', f_state:'State', f_zip:'ZIP', pay_card:'💳 Debit / Credit Card', f_name_card:'Name on Card', f_card:'Card Number', f_expiry:'Expiry',
-        tc_text:'I understand this is a <strong>demo site</strong> — no food will be delivered and no payment will be charged. My email will receive a demo confirmation. I agree to the <a href="#" onclick="showTerms();return false;">Demo Terms</a>.',
-        place_btn:'Place Order →', success_h:'Order Placed!',
-        success_p1:'Check your inbox — a demo order confirmation is on its way to you.',
-        success_note:'This is a demo. No food will be prepared or delivered. This is what your real customers would see after ordering from your restaurant\'s website.',
-        success_back:'Back to Menu', err_fields:'Please fill in your name and a valid email address.',
-        err_tc:'Please accept the demo terms to continue.', err_server:'Something went wrong. Please try again.', placing:'Placing order…', err_payment:'Please select a payment method.',
-      },
-      es: {
-        banner_text:'Demo de MBS Restaurants — Sin pedidos reales · Desarrollado por', banner_link:'MBS & Company',
-        brand_sub:'Cocina China Auténtica · Est. 1994', hours:'Lun–Dom 11am–10pm', back:'← Todos los Demos',
-        cat_starters:'Entradas', cat_chicken:'Pollo', cat_beef:'Res y Cerdo', cat_seafood:'Mariscos', cat_rice:'Arroz y Fideos', cat_desserts:'Postres y Té',
-        starters_sub:'Comienza tu festín con nuestros favoritos', chicken_sub:'Clásicos salteados al wok',
-        beef_sub:'Sabores intensos, cortes tiernos', seafood_sub:'Del océano a tu mesa',
-        rice_sub:'Clásicos fritos al wok y fideos artesanales', desserts_sub:'Un dulce final para tu comida',
-        add_btn:'Agregar +', cart_btn:'Mi Pedido', cart_title:'Tu Pedido',
-        cart_empty:'Tu carrito está vacío.\n¡Agrega algo delicioso!',
-        subtotal_lbl:'Subtotal', delivery_lbl:'Envío', tax_lbl:'Impuesto (6.625%)', total_lbl:'Total',
-        checkout_btn:'Ir al Pago →', co_title:'Pago', co_order_lbl:'Tu Pedido',
-        co_contact_lbl:'Información de Contacto', co_address_lbl:'Dirección de Entrega', co_payment_lbl:'Método de Pago',
-        f_name:'Nombre Completo', f_phone:'Teléfono', f_email:'Correo', f_email_note:'* Recibirás un correo de confirmación demo aquí',
-        f_street:'Calle y Número', f_city:'Ciudad', f_state:'Estado', f_zip:'Código Postal', pay_card:'💳 Tarjeta de Débito / Crédito', f_name_card:'Nombre en la Tarjeta', f_card:'Número de Tarjeta', f_expiry:'Vencimiento',
-        tc_text:'Entiendo que este es un <strong>sitio demo</strong> — no se entregará comida ni se cobrará ningún pago. Mi correo recibirá una confirmación demo. Acepto los <a href="#" onclick="showTerms();return false;">Términos del Demo</a>.',
-        place_btn:'Realizar Pedido →', success_h:'¡Pedido Realizado!',
-        success_p1:'Revisa tu bandeja de entrada — un correo de confirmación demo está en camino.',
-        success_note:'Esto es un demo. No se preparará ni entregará ningún alimento. Esto es lo que verían tus clientes reales.',
-        success_back:'Volver al Menú', err_fields:'Por favor ingresa tu nombre y un correo válido.',
-        err_tc:'Por favor acepta los términos del demo para continuar.', err_server:'Algo salió mal. Inténtalo de nuevo.', placing:'Procesando pedido…', err_payment:'Por favor selecciona un método de pago.',
-      }
-    };
-
-    var currentLang = 'en';
+    var MENU = {"starters":[{"id":"st1","name":"Pork Dumplings (6 pcs)","desc_en":"Pan-fried dumplings filled with pork and ginger, served with soy dipping sauce.","desc_es":"Empanadillas de cerdo y jengibre fritas al sartén con salsa de soya.","price":8.99},{"id":"st2","name":"Wonton Soup","desc_en":"Pork and shrimp wontons in a light, aromatic ginger-scallion broth.","desc_es":"Wontons de cerdo y camarón en un caldo aromático de jengibre y cebollín.","price":7.99},{"id":"st3","name":"Spring Rolls (2 pcs)","desc_en":"Crispy rolls filled with seasoned vegetables and vermicelli noodles.","desc_es":"Rollos crujientes rellenos de verduras sazonadas y fideos de arroz.","price":6.49},{"id":"st4","name":"Shrimp Toast (4 pcs)","desc_en":"Minced shrimp on toasted bread, deep-fried golden with sesame seeds.","desc_es":"Camarón molido sobre pan tostado, frito dorado con semillas de ajonjolí.","price":9.49},{"id":"st5","name":"Scallion Pancake","desc_en":"Flaky, layered pan-fried bread with green onions and chili oil.","desc_es":"Pan frito con capas hojaldradas, cebollín y aceite de chile.","price":6.99}],"chicken":[{"id":"ch1","name":"Chicken & Broccoli","desc_en":"Tender chicken and fresh broccoli in a savory garlic-oyster sauce.","desc_es":"Pollo tierno y brócoli fresco en salsa de ajo y ostión.","price":14.99},{"id":"ch2","name":"General Tso's Chicken","desc_en":"Crispy chicken in a sweet, spicy, and tangy General Tso's glaze.","desc_es":"Pollo crujiente en glaseado agridulce y picante del General Tso.","price":15.99},{"id":"ch3","name":"Kung Pao Chicken","desc_en":"Diced chicken, peanuts, dried chilies, and scallions in a bold sauce.","desc_es":"Pollo en cubos, cacahuates, chiles secos y cebollín en salsa intensa.","price":14.99},{"id":"ch4","name":"Lemon Chicken","desc_en":"Lightly battered chicken breast with a bright, fresh lemon-honey sauce.","desc_es":"Pechuga empanizada suavemente con salsa fresca de limón y miel.","price":15.49},{"id":"ch5","name":"Sesame Chicken","desc_en":"Golden-fried chicken coated in a rich sesame and honey glaze.","desc_es":"Pollo frito cubierto con glaseado de ajonjolí y miel.","price":15.99}],"beef":[{"id":"bf1","name":"Beef with Broccoli","desc_en":"Wok-seared flank steak and broccoli in a rich brown garlic sauce.","desc_es":"Filete salteado al wok con brócoli en salsa oscura de ajo.","price":16.99},{"id":"bf2","name":"Mongolian Beef","desc_en":"Tender beef strips with green onions in a sweet soy and hoisin sauce.","desc_es":"Tiras de res tiernas con cebollín en salsa dulce de soya y hoisin.","price":17.49},{"id":"bf3","name":"Hunan Beef","desc_en":"Spicy-sauced beef with garlic, ginger, and fresh vegetables.","desc_es":"Res en salsa picante con ajo, jengibre y verduras frescas.","price":16.99},{"id":"bf4","name":"BBQ Spare Ribs","desc_en":"Slow-cooked pork ribs glazed with our house hoisin-honey BBQ sauce.","desc_es":"Costillas de cerdo cocidas a fuego lento con salsa BBQ de hoisin y miel.","price":18.99}],"seafood":[{"id":"sf1","name":"Shrimp with Lobster Sauce","desc_en":"Jumbo shrimp in a savory egg-drop sauce with ground pork and garlic.","desc_es":"Camarones jumbo en salsa de huevo con cerdo molido y ajo.","price":18.49},{"id":"sf2","name":"Shrimp & Broccoli","desc_en":"Plump shrimp and fresh broccoli sautéed in light garlic sauce.","desc_es":"Camarones frescos y brócoli salteados en salsa ligera de ajo.","price":17.99},{"id":"sf3","name":"Scallops with Vegetables","desc_en":"Sea scallops stir-fried with snap peas, carrots, and mushrooms.","desc_es":"Vieiras salteadas con ejotes, zanahorias y champiñones.","price":21.99},{"id":"sf4","name":"Steamed Whole Fish","desc_en":"Whole tilapia steamed with ginger, scallions, and soy oil (market style).","desc_es":"Tilapia entera al vapor con jengibre, cebollín y aceite de soya.","price":22.99}],"rice":[{"id":"ri1","name":"Shrimp Fried Rice","desc_en":"Wok-fried rice with shrimp, egg, peas, and carrots.","desc_es":"Arroz frito al wok con camarón, huevo, chícharos y zanahorias.","price":13.99},{"id":"ri2","name":"House Special Fried Rice","desc_en":"Chicken, beef, shrimp, and vegetables tossed in wok-fried rice.","desc_es":"Pollo, res, camarón y verduras salteados en arroz frito al wok.","price":15.49},{"id":"ri3","name":"Lo Mein (Chicken)","desc_en":"Soft egg noodles with chicken, cabbage, carrots, and soy sauce.","desc_es":"Fideos de huevo suaves con pollo, col, zanahorias y salsa de soya.","price":13.99},{"id":"ri4","name":"Beef Chow Fun","desc_en":"Wide rice noodles wok-tossed with flank steak, bean sprouts, and scallions.","desc_es":"Fideos anchos de arroz salteados con filete, brotes de soya y cebollín.","price":15.99},{"id":"ri5","name":"Vegetable Fried Rice","desc_en":"Wok-fried rice with seasonal vegetables, garlic, and sesame oil. Vegan.","desc_es":"Arroz frito con verduras de temporada, ajo y aceite de ajonjolí. Vegano.","price":12.49}],"desserts":[{"id":"de1","name":"Mango Pudding","desc_en":"Silky smooth mango pudding topped with fresh mango and coconut cream.","desc_es":"Pudín de mango sedoso con mango fresco y crema de coco.","price":5.99},{"id":"de2","name":"Sesame Balls (3 pcs)","desc_en":"Crispy glutinous rice balls filled with red bean paste and rolled in sesame.","desc_es":"Bolitas crujientes de arroz glutinoso rellenas de pasta de frijol rojo y ajonjolí.","price":6.49},{"id":"de3","name":"Fortune Cookies (4 pcs)","desc_en":"Classic golden fortune cookies, freshly baked.","desc_es":"Clásicas galletas de la fortuna doradas, recién horneadas.","price":3.49},{"id":"de4","name":"Jasmine Tea (pot)","desc_en":"Fragrant whole-leaf jasmine tea served in a traditional clay pot.","desc_es":"Té de jazmín aromático de hoja entera servido en tetera de barro.","price":4.99},{"id":"de5","name":"Lychee Juice","desc_en":"Chilled lychee nectar, naturally sweet and refreshing.","desc_es":"Néctar de lichi frío, naturalmente dulce y refrescante.","price":3.99}]};
+    var LANG = {"en":{"banner_text":"Sample site. This restaurant is fictional. Checkout sends a real confirmation email. Nothing is cooked or charged. Built by","banner_link":"MBS Restaurants","brand_sub":"Authentic Chinese Cuisine · Est. 1994","hours":"Mon–Sun 11am–10pm","back":"All samples","cat_starters":"Starters","cat_chicken":"Chicken","cat_beef":"Beef & Pork","cat_seafood":"Seafood","cat_rice":"Rice & Noodles","cat_desserts":"Desserts & Tea","starters_sub":"Begin your feast with house favorites","chicken_sub":"Wok-tossed classics from our kitchen","beef_sub":"Bold flavors, tender cuts","seafood_sub":"Fresh from the ocean to your table","rice_sub":"Wok-fried staples and hand-pulled noodles","desserts_sub":"A sweet finish to your meal","add_btn":"Add +","cart_btn":"My Order","cart_title":"Your Order","cart_empty":"Your cart is empty.\nAdd something delicious!","subtotal_lbl":"Subtotal","delivery_lbl":"Delivery","tax_lbl":"Tax (6.625%)","total_lbl":"Total","checkout_btn":"Proceed to Checkout →","co_title":"Checkout","co_order_lbl":"Your Order","co_contact_lbl":"Contact Information","co_address_lbl":"Delivery Address","co_payment_lbl":"Payment Method","f_name":"Full Name","f_phone":"Phone","f_email":"Email","f_email_note":"* You will receive a real demo confirmation email here","f_street":"Street Address","f_city":"City","f_state":"State","f_zip":"ZIP","pay_card":"Debit / Credit Card","f_name_card":"Name on Card","f_card":"Card Number","f_expiry":"Expiry","tc_text":"I understand this is a <strong>demo site</strong> — no food will be delivered and no payment will be charged. My email will receive a demo confirmation. I agree to the <a href=\"#\" onclick=\"showTerms();return false;\">Demo Terms</a>.","place_btn":"Place Order →","success_h":"Order Placed!","success_p1":"Check your inbox — a demo order confirmation is on its way to you.","success_note":"This is a demo. No food will be prepared or delivered. This is what your real customers would see after ordering from your restaurant's website.","success_back":"Back to Menu","err_fields":"Please fill in your name and a valid email address.","err_tc":"Please accept the demo terms to continue.","err_server":"Something went wrong. Please try again.","placing":"Placing order…","err_payment":"Please select a payment method.","hero_kicker":"Sample restaurant","hero_lede":"The menu, the cart, and the checkout are here so you can see what ordering on your own site feels like. The confirmation email is real. The restaurant is not.","foot_p":"Want a site like this for your restaurant? This sample was built by MBS Restaurants, part of MBS & Company LLC.","order_jump":"See the menu"},"es":{"banner_text":"Sitio de muestra. Este restaurante es ficticio. El pago envía un correo de confirmación real. No se cocina ni se cobra nada. Hecho por","banner_link":"MBS Restaurants","brand_sub":"Cocina China Auténtica · Est. 1994","hours":"Lun–Dom 11am–10pm","back":"Todas las muestras","cat_starters":"Entradas","cat_chicken":"Pollo","cat_beef":"Res y Cerdo","cat_seafood":"Mariscos","cat_rice":"Arroz y Fideos","cat_desserts":"Postres y Té","starters_sub":"Comienza tu festín con nuestros favoritos","chicken_sub":"Clásicos salteados al wok","beef_sub":"Sabores intensos, cortes tiernos","seafood_sub":"Del océano a tu mesa","rice_sub":"Clásicos fritos al wok y fideos artesanales","desserts_sub":"Un dulce final para tu comida","add_btn":"Agregar +","cart_btn":"Mi Pedido","cart_title":"Tu Pedido","cart_empty":"Tu carrito está vacío.\n¡Agrega algo delicioso!","subtotal_lbl":"Subtotal","delivery_lbl":"Envío","tax_lbl":"Impuesto (6.625%)","total_lbl":"Total","checkout_btn":"Ir al Pago →","co_title":"Pago","co_order_lbl":"Tu Pedido","co_contact_lbl":"Información de Contacto","co_address_lbl":"Dirección de Entrega","co_payment_lbl":"Método de Pago","f_name":"Nombre Completo","f_phone":"Teléfono","f_email":"Correo","f_email_note":"* Recibirás un correo de confirmación demo aquí","f_street":"Calle y Número","f_city":"Ciudad","f_state":"Estado","f_zip":"Código Postal","pay_card":"Tarjeta de débito / crédito","f_name_card":"Nombre en la Tarjeta","f_card":"Número de Tarjeta","f_expiry":"Vencimiento","tc_text":"Entiendo que este es un <strong>sitio demo</strong> — no se entregará comida ni se cobrará ningún pago. Mi correo recibirá una confirmación demo. Acepto los <a href=\"#\" onclick=\"showTerms();return false;\">Términos del Demo</a>.","place_btn":"Realizar Pedido →","success_h":"¡Pedido Realizado!","success_p1":"Revisa tu bandeja de entrada — un correo de confirmación demo está en camino.","success_note":"Esto es un demo. No se preparará ni entregará ningún alimento. Esto es lo que verían tus clientes reales.","success_back":"Volver al Menú","err_fields":"Por favor ingresa tu nombre y un correo válido.","err_tc":"Por favor acepta los términos del demo para continuar.","err_server":"Algo salió mal. Inténtalo de nuevo.","placing":"Procesando pedido…","err_payment":"Por favor selecciona un método de pago.","hero_kicker":"Restaurante de muestra","hero_lede":"El menú, el carrito y el pago están aquí para que veas cómo se siente pedir en tu propio sitio. El correo de confirmación es real. El restaurante no.","foot_p":"¿Quieres un sitio así para tu restaurante? Esta muestra la hizo MBS Restaurants, parte de MBS & Company LLC.","order_jump":"Ver el menú"}};
+    var RESTAURANT = "Golden Dragon";
+    var RESTAURANT_COLOR = "#8B1A1A";
+    var currentLang = "en";
     var cart = [];
     var DELIVERY_FEE = 2.99;
     var TAX_RATE = 0.06625;
-    var API_URL = 'https://mbs-restaurants-api.jasonmarcial95.workers.dev';
-
-    var ITEM_COLORS = {
-      starters:'background:linear-gradient(135deg,#FFF5F0,#FFDDD0)',
-      chicken:'background:linear-gradient(135deg,#FFF8EE,#FFE8B0)',
-      beef:'background:linear-gradient(135deg,#FFF0F0,#FFCCCC)',
-      seafood:'background:linear-gradient(135deg,#F0F6FF,#C8DCFF)',
-      rice:'background:linear-gradient(135deg,#F5FFF0,#CCEECC)',
-      desserts:'background:linear-gradient(135deg,#FFF0F8,#FFD8EE)',
-    };
+    var API_URL = "https://mbs-restaurants-api.jasonmarcial95.workers.dev";
 
     function t(key) { return LANG[currentLang][key] || key; }
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function jsAttr(s) {
+      return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
     function setLang(lang) {
       currentLang = lang;
-      localStorage.setItem('mbsrLang', lang);
+      try { localStorage.setItem("mbsrLang", lang); } catch (e) {}
       document.documentElement.lang = lang;
-      document.getElementById('lang-toggle').textContent = lang === 'en' ? 'ES' : 'EN';
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var k = el.getAttribute('data-i18n');
+      var toggle = document.getElementById("lang-toggle");
+      toggle.textContent = lang === "en" ? "ES" : "EN";
+      toggle.setAttribute("aria-label", lang === "en" ? "Cambiar a español" : "Switch to English");
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n");
         if (LANG[lang][k] !== undefined) el.innerHTML = LANG[lang][k];
+      });
+      document.querySelectorAll("[data-alt-en]").forEach(function (img) {
+        img.alt = img.getAttribute(lang === "es" ? "data-alt-es" : "data-alt-en");
+      });
+      document.querySelectorAll("[data-aria-en]").forEach(function (el) {
+        el.setAttribute("aria-label", el.getAttribute(lang === "es" ? "data-aria-es" : "data-aria-en"));
       });
       renderAllMenus();
       renderCart();
     }
-    (function() {
-      var saved = localStorage.getItem('mbsrLang');
-      var browser = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("mbsrLang"); } catch (e) {}
+      var browser = (navigator.language || "").toLowerCase().indexOf("es") === 0 ? "es" : "en";
       setLang(saved || browser);
     })();
-    document.getElementById('lang-toggle').addEventListener('click', function() { setLang(currentLang === 'en' ? 'es' : 'en'); });
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(currentLang === "en" ? "es" : "en");
+    });
 
     function renderAllMenus() {
-      Object.keys(MENU).forEach(function(cat) {
-        var grid = document.getElementById('grid-' + cat);
+      Object.keys(MENU).forEach(function (cat) {
+        var grid = document.getElementById("grid-" + cat);
         if (!grid) return;
-        grid.innerHTML = MENU[cat].map(function(item) {
-          var desc = currentLang === 'es' ? item.desc_es : item.desc_en;
-          return '<div class="menu-item"><div class="item-img" style="' + (ITEM_COLORS[cat]||'') + '">' + item.emoji + '</div><div class="item-body"><p class="item-name">' + item.name + '</p><p class="item-desc">' + desc + '</p><div class="item-footer"><span class="item-price">$' + item.price.toFixed(2) + '</span><button class="add-btn" onclick="addToCart(\'' + item.id + '\',\'' + item.name.replace(/'/g,"\\'") + '\',' + item.price + ')">' + t('add_btn') + '</button></div></div></div>';
-        }).join('');
+        grid.innerHTML = MENU[cat].map(function (item) {
+          var desc = currentLang === "es" ? item.desc_es : item.desc_en;
+          var itemName = (currentLang === "es" && item.name_es) ? item.name_es : item.name;
+          return '<article class="menu-item"><div class="item-body"><div class="item-top"><h3 class="item-name">' + esc(itemName) + '</h3><span class="item-price">$' + item.price.toFixed(2) + '</span></div><p class="item-desc">' + esc(desc) + '</p></div><button class="add-btn" type="button" onclick="addToCart(\'' + item.id + '\',\'' + jsAttr(itemName) + '\',' + item.price + ')">' + esc(t("add_btn")) + '</button></article>';
+        }).join("");
       });
     }
 
     function addToCart(id, name, price) {
-      var ex = cart.find(function(i) { return i.id === id; });
+      var ex = cart.find(function (i) { return i.id === id; });
       if (ex) ex.qty++;
-      else cart.push({ id:id, name:name, price:price, qty:1 });
+      else cart.push({ id: id, name: name, price: price, qty: 1 });
       renderCart();
-      var fab = document.getElementById('cart-fab');
-      fab.classList.add('visible');
-      fab.style.transform = 'scale(1.12)';
-      setTimeout(function() { fab.style.transform = ''; }, 200);
+      var fab = document.getElementById("cart-fab");
+      fab.classList.add("visible");
     }
     function updateQty(id, delta) {
-      var item = cart.find(function(i) { return i.id === id; });
+      var item = cart.find(function (i) { return i.id === id; });
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(function(i) { return i.id !== id; });
+      if (item.qty <= 0) cart = cart.filter(function (i) { return i.id !== id; });
       renderCart();
-      if (cart.length === 0) document.getElementById('cart-fab').classList.remove('visible');
+      if (cart.length === 0) document.getElementById("cart-fab").classList.remove("visible");
     }
-    function getSubtotal() { return cart.reduce(function(s,i) { return s+i.price*i.qty; },0); }
+    function getSubtotal() { return cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0); }
     function getTax(sub) { return sub * TAX_RATE; }
     function getTotal(sub) { return sub + DELIVERY_FEE + getTax(sub); }
+    function getTotalCount() { return cart.reduce(function (s, i) { return s + i.qty; }, 0); }
+
     function renderCart() {
-      var sub = getSubtotal(); var total = getTotal(sub);
-      document.getElementById('cart-count').textContent = cart.reduce(function(s,i){return s+i.qty;},0);
-      document.getElementById('cart-fab-total').textContent = '$' + total.toFixed(2);
-      var body = document.getElementById('cart-body');
-      var foot = document.getElementById('cart-foot');
-      if (!cart.length) { body.innerHTML = '<div class="cart-empty"><p>' + t('cart_empty').replace('\n','<br>') + '</p></div>'; foot.style.display='none'; return; }
-      body.innerHTML = cart.map(function(i) {
-        return '<div class="cart-item"><div style="flex:1;"><p class="ci-name">'+i.name+'</p><p class="ci-price">$'+(i.price*i.qty).toFixed(2)+'</p></div><div class="ci-qty"><button onclick="updateQty(\''+i.id+'\',-1)">−</button><span>'+i.qty+'</span><button onclick="updateQty(\''+i.id+'\',1)">+</button></div></div>';
-      }).join('');
-      document.getElementById('cart-totals').innerHTML =
-        '<div class="cart-total-row"><span>'+t('subtotal_lbl')+'</span><span>$'+sub.toFixed(2)+'</span></div>'+
-        '<div class="cart-total-row"><span>'+t('delivery_lbl')+'</span><span>$'+DELIVERY_FEE.toFixed(2)+'</span></div>'+
-        '<div class="cart-total-row"><span>'+t('tax_lbl')+'</span><span>$'+getTax(sub).toFixed(2)+'</span></div>'+
-        '<div class="cart-total-row grand"><span>'+t('total_lbl')+'</span><span>$'+total.toFixed(2)+'</span></div>';
-      foot.style.display = 'block';
+      var count = getTotalCount();
+      var sub = getSubtotal();
+      var total = getTotal(sub);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-fab-total").textContent = "$" + total.toFixed(2);
+      var body = document.getElementById("cart-body");
+      var foot = document.getElementById("cart-foot");
+      if (cart.length === 0) {
+        body.innerHTML = '<div class="cart-empty"><p>' + t("cart_empty").replace(/\n/g, "<br>") + "</p></div>";
+        foot.style.display = "none";
+        return;
+      }
+      body.innerHTML = cart.map(function (item) {
+        return '<div class="cart-item"><div style="flex:1"><p class="ci-name">' + esc(item.name) + '</p><p class="ci-price">$' + (item.price * item.qty).toFixed(2) + '</p></div><div class="ci-qty"><button type="button" onclick="updateQty(\'' + item.id + '\',-1)" aria-label="-">−</button><span>' + item.qty + '</span><button type="button" onclick="updateQty(\'' + item.id + '\',1)" aria-label="+">+</button></div></div>';
+      }).join("");
+      document.getElementById("cart-totals").innerHTML =
+        '<div class="cart-total-row"><span>' + t("subtotal_lbl") + "</span><span>$" + sub.toFixed(2) + "</span></div>" +
+        '<div class="cart-total-row"><span>' + t("delivery_lbl") + "</span><span>$" + DELIVERY_FEE.toFixed(2) + "</span></div>" +
+        '<div class="cart-total-row"><span>' + t("tax_lbl") + "</span><span>$" + getTax(sub).toFixed(2) + "</span></div>" +
+        '<div class="cart-total-row grand"><span>' + t("total_lbl") + "</span><span>$" + total.toFixed(2) + "</span></div>";
+      foot.style.display = "block";
     }
-    function openCart() { document.getElementById('cart-overlay').classList.add('open'); document.getElementById('cart-panel').classList.add('open'); document.body.style.overflow='hidden'; }
-    function closeCart() { document.getElementById('cart-overlay').classList.remove('open'); document.getElementById('cart-panel').classList.remove('open'); document.body.style.overflow=''; }
+
+    function openCart() {
+      document.getElementById("cart-overlay").classList.add("open");
+      document.getElementById("cart-panel").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCart() {
+      document.getElementById("cart-overlay").classList.remove("open");
+      document.getElementById("cart-panel").classList.remove("open");
+      document.body.style.overflow = "";
+    }
     function openCheckout() {
       closeCart();
-      var sub = getSubtotal(); var total = getTotal(sub);
-      document.getElementById('co-summary').innerHTML = cart.map(function(i){return '<div class="co-sum-item"><span>'+i.name+' ×'+i.qty+'</span><span>$'+(i.price*i.qty).toFixed(2)+'</span></div>';}).join('') +
-        '<div class="co-sum-item"><span>'+t('delivery_lbl')+'</span><span>$'+DELIVERY_FEE.toFixed(2)+'</span></div>'+
-        '<div class="co-sum-item total"><span>'+t('total_lbl')+'</span><span>$'+total.toFixed(2)+'</span></div>';
-      document.getElementById('co-error').style.display='none';
-      document.getElementById('co-overlay').classList.add('open'); document.body.style.overflow='hidden';
+      var sub = getSubtotal();
+      var total = getTotal(sub);
+      document.getElementById("co-summary").innerHTML = cart.map(function (i) {
+        return '<div class="co-sum-item"><span>' + esc(i.name) + " ×" + i.qty + "</span><span>$" + (i.price * i.qty).toFixed(2) + "</span></div>";
+      }).join("") +
+        '<div class="co-sum-item"><span>' + t("delivery_lbl") + "</span><span>$" + DELIVERY_FEE.toFixed(2) + "</span></div>" +
+        '<div class="co-sum-item total"><span>' + t("total_lbl") + "</span><span>$" + total.toFixed(2) + "</span></div>";
+      document.getElementById("co-error").style.display = "none";
+      document.getElementById("co-overlay").classList.add("open");
+      document.body.style.overflow = "hidden";
     }
-    function closeCheckout() { document.getElementById('co-overlay').classList.remove('open'); document.body.style.overflow=''; }
+    function closeCheckout() {
+      document.getElementById("co-overlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
     async function placeOrder() {
-      var name=document.getElementById('f-name').value.trim(), email=document.getElementById('f-email').value.trim(), tc=document.getElementById('tc-check').checked;
-      var payMethod=document.querySelector('input[name="pay-method"]:checked');
-      var errEl=document.getElementById('co-error'), btn=document.getElementById('place-btn');
-      errEl.style.display='none';
-      if(!name||!email||!email.includes('@')){ errEl.textContent=t('err_fields'); errEl.style.display='block'; return; }
-      if(!payMethod){ errEl.textContent=t('err_payment'); errEl.style.display='block'; return; }
-      if(!tc){ errEl.textContent=t('err_tc'); errEl.style.display='block'; return; }
-      btn.disabled=true; btn.textContent=t('placing');
-      var sub=getSubtotal(), tax=getTax(sub), total=getTotal(sub);
+      var name = document.getElementById("f-name").value.trim();
+      var email = document.getElementById("f-email").value.trim();
+      var tc = document.getElementById("tc-check").checked;
+      var errEl = document.getElementById("co-error");
+      var btn = document.getElementById("place-btn");
+      var payMethod = document.querySelector('input[name="pay-method"]:checked');
+      errEl.style.display = "none";
+      if (!name || !email || email.indexOf("@") === -1) {
+        errEl.textContent = t("err_fields");
+        errEl.style.display = "block";
+        return;
+      }
+      if (!payMethod) {
+        errEl.textContent = t("err_payment");
+        errEl.style.display = "block";
+        return;
+      }
+      if (!tc) {
+        errEl.textContent = t("err_tc");
+        errEl.style.display = "block";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = t("placing");
+      var sub = getSubtotal();
+      var tax = getTax(sub);
+      var total = getTotal(sub);
       try {
-        var res=await fetch(API_URL+'/api/demo-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurant:'Golden Dragon',restaurantColor:'#8B1A1A',customerName:name,customerEmail:email,items:cart.map(function(i){return{name:i.name,qty:i.qty,price:i.price};}),subtotal:sub,tax:tax,deliveryFee:DELIVERY_FEE,total:total,lang:currentLang})});
-        var data=await res.json();
-        if(!res.ok) throw new Error(data.error||'error');
+        var res = await fetch(API_URL + "/api/demo-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            restaurant: RESTAURANT,
+            restaurantColor: RESTAURANT_COLOR,
+            customerName: name,
+            customerEmail: email,
+            items: cart.map(function (i) { return { name: i.name, qty: i.qty, price: i.price }; }),
+            subtotal: sub,
+            tax: tax,
+            deliveryFee: DELIVERY_FEE,
+            total: total,
+            lang: currentLang
+          })
+        });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || "error");
         closeCheckout();
-        document.getElementById('success-order-num').textContent=data.orderId;
-        document.getElementById('success-overlay').classList.add('open');
-        cart=[]; renderCart(); document.getElementById('cart-fab').classList.remove('visible');
-      } catch(err) { errEl.textContent=t('err_server'); errEl.style.display='block'; btn.disabled=false; btn.textContent=t('place_btn'); }
+        document.getElementById("success-order-num").textContent = data.orderId;
+        document.getElementById("success-overlay").classList.add("open");
+        cart = [];
+        renderCart();
+        document.getElementById("cart-fab").classList.remove("visible");
+      } catch (err) {
+        errEl.textContent = t("err_server");
+        errEl.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = t("place_btn");
+      }
     }
-    function closeSuccess() { document.getElementById('success-overlay').classList.remove('open'); document.body.style.overflow=''; }
-    function showTerms() { alert(currentLang==='es'?'Términos del Demo\n\nEste sitio es una demostración operada por MBS & Company LLC. Ningún pedido real será procesado ni entregado. No se cobrará ningún pago. Tu correo solo se usará para la confirmación demo.':'Demo Terms\n\nThis site is a demonstration by MBS & Company LLC. No real orders will be processed or delivered. No payment will be charged. Your email is only used for the demo confirmation.'); }
-    document.querySelectorAll('.cat-tab').forEach(function(tab) {
-      tab.addEventListener('click', function() {
-        document.querySelectorAll('.cat-tab').forEach(function(t){t.classList.remove('active');}); tab.classList.add('active');
-        var sec=document.getElementById('sec-'+tab.getAttribute('data-cat'));
-        if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+    function closeSuccess() {
+      document.getElementById("success-overlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    function showTerms() {
+      alert(currentLang === "es"
+        ? "Términos del Demo\n\nEste sitio es una demostración operada por MBS & Company LLC. Ningún pedido real será procesado, preparado ni entregado. No se cobrará ningún pago. Tu correo electrónico solo se usará para enviar la confirmación de este pedido demo. Al hacer clic en \"Realizar Pedido\", aceptas estos términos."
+        : "Demo Terms\n\nThis site is a demonstration operated by MBS & Company LLC. No real orders will be processed, prepared, or delivered. No payment will be charged. Your email will only be used to send this demo order confirmation. By clicking \"Place Order\", you agree to these terms.");
+    }
+
+    document.querySelectorAll(".cat-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".cat-tab").forEach(function (el) { el.classList.remove("active"); });
+        tab.classList.add("active");
+        var sec = document.getElementById("sec-" + tab.getAttribute("data-cat"));
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
-    document.getElementById('f-card').addEventListener('input', function(e) {
-      var v = e.target.value.replace(/\D/g, '').substring(0, 16);
-      e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+    document.getElementById("f-card").addEventListener("input", function (e) {
+      var v = e.target.value.replace(/\D/g, "").substring(0, 16);
+      e.target.value = v.replace(/(.{4})/g, "$1 ").trim();
     });
-    document.getElementById('f-expiry').addEventListener('input', function(e) {
-      var v = e.target.value.replace(/\D/g, '').substring(0, 4);
-      e.target.value = v.length >= 3 ? v.substring(0, 2) + '/' + v.substring(2) : v;
+    document.getElementById("f-expiry").addEventListener("input", function (e) {
+      var v = e.target.value.replace(/\D/g, "").substring(0, 4);
+      e.target.value = v.length >= 3 ? v.substring(0, 2) + "/" + v.substring(2) : v;
     });
-    document.getElementById('f-phone').addEventListener('input', function(e) {
-      var v = e.target.value.replace(/\D/g, '').substring(0, 10);
-      if (!v.length) { e.target.value = ''; return; }
-      if (v.length <= 3) e.target.value = '(' + v;
-      else if (v.length <= 6) e.target.value = '(' + v.substring(0,3) + ') ' + v.substring(3);
-      else e.target.value = '(' + v.substring(0,3) + ') ' + v.substring(3,6) + '-' + v.substring(6);
+    document.getElementById("f-phone").addEventListener("input", function (e) {
+      var v = e.target.value.replace(/\D/g, "").substring(0, 10);
+      if (!v.length) { e.target.value = ""; return; }
+      if (v.length <= 3) e.target.value = "(" + v;
+      else if (v.length <= 6) e.target.value = "(" + v.substring(0, 3) + ") " + v.substring(3);
+      else e.target.value = "(" + v.substring(0, 3) + ") " + v.substring(3, 6) + "-" + v.substring(6);
+    });
+    document.getElementById("f-zip").addEventListener("input", function (e) {
+      e.target.value = e.target.value.replace(/\D/g, "").substring(0, 5);
     });
 
-    document.getElementById('f-zip').addEventListener('input', function(e) {
-      e.target.value = e.target.value.replace(/\D/g, '').substring(0, 5);
-    });
-
-    var STATE_MAP = {'Alabama':'AL','Alaska':'AK','Arizona':'AZ','Arkansas':'AR','California':'CA','Colorado':'CO','Connecticut':'CT','Delaware':'DE','Florida':'FL','Georgia':'GA','Hawaii':'HI','Idaho':'ID','Illinois':'IL','Indiana':'IN','Iowa':'IA','Kansas':'KS','Kentucky':'KY','Louisiana':'LA','Maine':'ME','Maryland':'MD','Massachusetts':'MA','Michigan':'MI','Minnesota':'MN','Mississippi':'MS','Missouri':'MO','Montana':'MT','Nebraska':'NE','Nevada':'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND','Ohio':'OH','Oklahoma':'OK','Oregon':'OR','Pennsylvania':'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD','Tennessee':'TN','Texas':'TX','Utah':'UT','Vermont':'VT','Virginia':'VA','Washington':'WA','West Virginia':'WV','Wisconsin':'WI','Wyoming':'WY','District of Columbia':'DC'};
-    var addrBox = document.getElementById('addr-suggestions');
+    var STATE_MAP = {"Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO","Connecticut":"CT","Delaware":"DE","Florida":"FL","Georgia":"GA","Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH","Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY","District of Columbia":"DC"};
+    var addrBox = document.getElementById("addr-suggestions");
     var addrTimer;
-    document.getElementById('f-street').addEventListener('input', function() {
+    document.getElementById("f-street").addEventListener("input", function () {
       clearTimeout(addrTimer);
       var q = this.value.trim();
-      addrBox.innerHTML = ''; addrBox.classList.remove('open');
+      addrBox.innerHTML = "";
+      addrBox.classList.remove("open");
       if (q.length < 4) return;
-      addrTimer = setTimeout(function() {
-        fetch('https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(q) + '&format=json&limit=5&countrycodes=us&addressdetails=1')
-          .then(function(r) { return r.json(); })
-          .then(function(data) {
+      addrTimer = setTimeout(function () {
+        fetch("https://nominatim.openstreetmap.org/search?q=" + encodeURIComponent(q) + "&format=json&limit=5&countrycodes=us&addressdetails=1")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
             if (!data.length) return;
-            addrBox.innerHTML = '';
-            data.forEach(function(item) {
-              var div = document.createElement('div');
-              div.className = 'addr-suggestion';
+            addrBox.innerHTML = "";
+            data.forEach(function (item) {
+              var div = document.createElement("div");
+              div.className = "addr-suggestion";
               div.textContent = item.display_name;
-              div.addEventListener('click', function() {
+              div.addEventListener("click", function () {
                 var a = item.address || {};
-                document.getElementById('f-street').value = [a.house_number, a.road].filter(Boolean).join(' ');
-                document.getElementById('f-city').value = a.city || a.town || a.village || a.municipality || '';
-                document.getElementById('f-state').value = STATE_MAP[a.state] || '';
-                document.getElementById('f-zip').value = (a.postcode || '').substring(0, 5);
-                addrBox.innerHTML = ''; addrBox.classList.remove('open');
+                document.getElementById("f-street").value = [a.house_number, a.road].filter(Boolean).join(" ");
+                document.getElementById("f-city").value = a.city || a.town || a.village || a.municipality || "";
+                document.getElementById("f-state").value = STATE_MAP[a.state] || "";
+                document.getElementById("f-zip").value = (a.postcode || "").substring(0, 5);
+                addrBox.innerHTML = "";
+                addrBox.classList.remove("open");
               });
               addrBox.appendChild(div);
             });
-            addrBox.classList.add('open');
+            addrBox.classList.add("open");
           })
-          .catch(function() {});
+          .catch(function () {});
       }, 350);
     });
-    document.getElementById('f-street').addEventListener('blur', function() {
-      setTimeout(function() { addrBox.innerHTML = ''; addrBox.classList.remove('open'); }, 200);
+    document.getElementById("f-street").addEventListener("blur", function () {
+      setTimeout(function () { addrBox.innerHTML = ""; addrBox.classList.remove("open"); }, 200);
     });
-
-    document.querySelectorAll('input[name="pay-method"]').forEach(function(radio) {
-      radio.addEventListener('change', function() {
-        document.querySelectorAll('.pay-option').forEach(function(o) { o.classList.remove('selected'); });
-        this.closest('.pay-option').classList.add('selected');
-        document.getElementById('cc-fields').style.display = this.value === 'card' ? 'block' : 'none';
+    document.querySelectorAll('input[name="pay-method"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        document.querySelectorAll(".pay-option").forEach(function (o) { o.classList.remove("selected"); });
+        this.closest(".pay-option").classList.add("selected");
+        document.getElementById("cc-fields").style.display = this.value === "card" ? "block" : "none";
       });
     });
+  
   </script>
 </body>
 </html>
